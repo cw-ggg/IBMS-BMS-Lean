@@ -42,6 +42,8 @@ GROUPS = [
     ('R5IBPriceRank', 'ZeroY.IBMS.Price', 'sandwich_matrix'),
     ('R5IBPriceThree', 'ZeroY.IBMS.Price', 'three_bound three_common three_interval'),
     ('R5IBPriceNative', 'ZeroY.IBMS.Price', 'native_interval native_three native_n'),
+    ('R5IBPriceRoot', 'ZeroY.IBMS.Price', 'root_compare five_child five_compare'),
+    ('R5IBPriceFive', 'ZeroY.IBMS.Price', 'five_common five_bound five_interval native_five'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 
