@@ -81,6 +81,25 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 
 **加上相同前缀。** 对每个合法串 a，令 L(a) 的第 j 项等于原值加上该列的底行父链深度再加 2。取非空的合法串 s，要求首项之后每项至少为 3。[`lift_parent` 和 `lift_ancestor`](Proof/R5IBBranchLift.lean#L201-L210) 确定 s ⌢ L(a) 中的父边和祖先链。对 s 的列取恒等映射，对后续各列沿用 e 并平移列号，[`Embeds.lift`](Proof/R5IBBranchLift.lean#L238) 就把原映射延长到 s ⌢ L(a) 与 s ⌢ L(d) 上。因此 [`lifted_ranks`](Proof/R5IBBranchLift.lean#L272-L275) 给出添加前缀后的同样三项秩比较。
 
+## 普通下降路径的提升
+
+仍取上节的 s 和 L，记 F(a) = s ⌢ L(a)。假如从 a 沿非空的普通展开路径到达 d，那么从 F(a) 沿非空的普通展开路径也能到达 F(d)。这里 a、d 只需是合法串。[`simulate` 和 `strict`](Proof/R5IBAscent.lean#L37-L60) 逐步构造路径。
+
+- 删去末列与提升可交换。活动行大于零时，旧父图在后段平移，活动行和复制块宽度都保持不变，故[同一下标的一步展开](Proof/R5IBAscentStep.lean#L28-L39)就能到达目标。
+- 活动行为零时，先经普通下降把末值调到比底行父值大 1，保留其余各列，再按原下标展开。[`bottom`](Proof/R5IBAscentStep.lean#L72) 证明整个过程可用非空路径实现。
+
+原串 a、d 都是普通标准式时，[`path_iff`](Proof/R5IBAscentRank.lean#L93) 给出双向等价。证明只需要原串在普通展开次序下可比。若二者同为某个合法串的普通后裔，[`reflect`](Proof/R5IBAscentRank.lean#L78) 还可直接由提升后的严格秩不等式反推原路径。两条结论都不要求先证明 F(a)、F(d) 标准。
+
+非空串提升后必有活动位置。因此任一非空路径都给出 R<sub>B</sub>(F(d)) + ω ≤ R<sub>B</sub>(F(a))。沿原展开树归纳，得到[统一下界](Proof/R5IBAscentRank.lean#L50-L76)
+
+**R<sub>B</sub>(s) + ω · R<sub>B</sub>(a) ≤ R<sub>B</sub>(F(a))。**
+
+## 严格比较中的秩间隔
+
+取任意合法串 x。若存在活动位置，普通基本列的每一项都是下一项的真前缀，所以其展开秩严格递增。于是对任意 α &lt; R<sub>B</sub>(x)，都能在 α 与 R<sub>B</sub>(x) 之间再取一个序数。对所有有限 n 归纳得到 α + n &lt; R<sub>B</sub>(x)，再取上确界得到 [α + ω ≤ R<sub>B</sub>(x)](Proof/R5IBAscentRank.lean#L22-L48)。
+
+若 x 非空而没有活动位置，两侧的每个子项都等于删尾所得的串，故两侧秩各为相应删尾秩的后继。严格不等式传到删尾串，归纳后用 (α + 1) + ω = α + ω 即可。空串两侧秩均为零。这就证明了[展开秩的二分结论](Proof/R5IBAscentDistance.lean#L33-L50)。对共同标准矩阵，[`native` 与 `strict_iff`](Proof/R5IBAscentDistance.lean#L55-L64) 把结论转回两个生成域中严格初段的序型。
+
 ## 从左端点得到一般严格界
 
 令 2 ≤ d ≤ k − 2，在 0-Y 中取

@@ -73,6 +73,12 @@ GROUPS = [
     ('R5IBFreezeChoice', 'ZeroY.IBMS.LocalFreeze', 'only trial_le choice unique'),
     ('R5IBFreeze', 'ZeroY.IBMS.LocalFreeze', 'identity first_block certificate bound formula'),
     ('R5IBFreezeExample', 'ZeroY.IBMS.LocalFreeze.Example', 'internal_formula empty_formula'),
+    ('R5IBAscentParents', 'ZeroY.IBMS.Ascent', 'parents_ext Aligned.shift'),
+    ('R5IBAscentCopy', 'ZeroY.IBMS.Ascent', 'Aligned.copy Aligned.edge Aligned.expand'),
+    ('R5IBAscentStep', 'ZeroY.IBMS.Ascent', 'site commute align_first bottom'),
+    ('R5IBAscent', 'ZeroY.IBMS.Ascent', 'take zero simulate step_up strict path rank_lt'),
+    ('R5IBAscentRank', 'ZeroY.IBMS.Ascent', 'active between gap spacing bound reflect rank_iff path_iff'),
+    ('R5IBAscentDistance', 'ZeroY.IBMS.Ascent', 'no_site distance rank_cases native strict_iff four'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 
