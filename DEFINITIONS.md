@@ -40,6 +40,29 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 
 当 n = 2 时，原区间的两端对应 L = (1,3,5,3) 和 U = (1,3,6)。两边从 (1,4) 取参数 2 到达 U，再按 `2,1,0,0,1,1,0,0,1,0` 到达 L。[`same_domain`](Proof/R5IBStrictDirect.lean) 证明直到 U 的两域都恰好由从 U 经过有限次普通展开可达的串给出。[`closed_domain_eq` 与 `same_rank`](Proof/R5IBStrict.lean) 因而给出整个闭初段的域相等和逐点同秩。这里 `Strict.iRank` 带有不超过 U 的证明参数，所取的仍是整个 IBMS 域内的严格初段。
 
+## 保持祖先关系的列映射
+
+设 A、D 是两张矩阵。列号从 0 开始。在 A 的全部列上取一个严格递增的映射 e，值落在 D 的列号范围内。每当 A 的第 r 行有父边 i → j，就要求从 D 的第 r 行第 e(i) 列沿父边走至少一步，能够到达 e(j)。这正是 [`Graph`](Proof/R5IBBranchMap.lean#L8-L21) 的条件。[`embeds_iff`](Proof/R5IBBranchMap.lean#L23) 将它与两个 0-Y 串的父图条件互化。
+
+**普通展开的模拟。** 对于任意两个满足上述条件的合法串，左侧每一步普通展开，都能在右侧用一段非空的普通展开路径模拟，得到的两个串仍满足同一类条件。见 [`simulate` 与 `simulate_path`](Proof/R5IBBranch.lean#L54-L85)。关键是两边选中的复制段可能不同。
+
+1. 先把右串截到左串末列的像。若左侧删尾，右侧也删去这一列。需要复制时，右侧活动行至少与左侧一样高，因为左侧的父边在右侧仍有对应的祖先链。
+2. 若活动行或坏根还未对齐，[`Graph.adjust`](Proof/R5IBBranchCopy.lean#L67) 让右侧用参数 1 展开并截回原宽度。这是一次严格下降。反复修正必定终止，因为普通展开良基。
+3. 对齐后，两边按同一下标复制。把左侧第 j 份中的每一列送到右侧第 j 份中的对应列。[`Graph.copied_columns`](Proof/R5IBBranchMap.lean#L119) 保证列号仍然严格递增，[`Graph.aligned`](Proof/R5IBBranchCopy.lean#L9) 核对复制后的父边。此处允许复制块宽度不同。
+
+对右侧普通展开秩作归纳，[`ordinary_rank_le` 与 `ranks`](Proof/R5IBBranch.lean#L88-L102) 因而给出合法串的展开秩比较。记两串为 a、d，用 R 表示展开秩，则
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/branch-ranks-dark.svg">
+    <img alt="R_I(a) ≤ R_B(a) ≤ R_B(d)." src="equations/branch-ranks-light.svg">
+  </picture>
+</p>
+
+左串在 IBMS 中标准，右串在普通 BMS 中标准时，首尾两项可分别换成矩阵所在生成域的严格初段序型，得到 [`native`](Proof/R5IBBranch.lean#L105-L110)。
+
+**加上相同前缀。** 对每个合法串 a，令 L(a) 的第 j 项等于原值加上该列的底行父链深度再加 2。取非空的合法串 s，要求首项之后每项至少为 3。[`lift_parent` 和 `lift_ancestor`](Proof/R5IBBranchLift.lean#L201-L210) 确定 s ⌢ L(a) 中的父边和祖先链。对 s 的列取恒等映射，对后续各列沿用 e 并平移列号，[`Embeds.lift`](Proof/R5IBBranchLift.lean#L238) 就把原映射延长到 s ⌢ L(a) 与 s ⌢ L(d) 上。因此 [`lifted_ranks`](Proof/R5IBBranchLift.lean#L272-L275) 给出添加前缀后的同样三项秩比较。
+
 ## 从左端点得到一般严格界
 
 令 2 ≤ d ≤ k − 2，在 0-Y 中取

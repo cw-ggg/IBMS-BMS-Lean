@@ -57,6 +57,6 @@ python3 -B scripts/verify.py -j 2
 
 ## 本版核验结果
 
-Lean 4.33.1 重编 75 个本地模块，2,050 条记录对应的 2,047 个不同声明全部通过公理审计和联合重放。`ZeroY.IBMS.first_question`、`ZeroY.IBMS.Price.native_four` 等 80 个入口的依赖从空环境重放，共核对 13,176 个类型和 12,201 个完整值，零跳过。所用公理限于 `propext`、`Classical.choice`、`Quot.sound` 的子集。
+Lean 4.33.1 重编 79 个本地模块，2,192 条记录对应的 2,188 个不同声明全部通过公理审计和联合重放。`ZeroY.IBMS.first_question`、`ZeroY.IBMS.Price.native_four`、`ZeroY.IBMS.Branch.native` 等 98 个入口的依赖从空环境重放，共核对 13,308 个类型和 12,327 个完整值，零跳过。所用公理限于 `propext`、`Classical.choice`、`Quot.sound` 的子集。
 
-上游 234 个模块另行复编。单独重放整个上游时，有 29 个由编译器生成的运行时实现不进入内核重放。这些实现都不在上面 80 个入口的依赖闭包内。
+上游 234 个模块另行复编。单独重放整个上游时，有 29 个由编译器生成的运行时实现不进入内核重放。这些实现都不在上面 98 个入口的依赖闭包内。

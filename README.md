@@ -15,6 +15,19 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
 
 两域均为良序。比较点 x 要求共同标准，计算秩时则计入各自域中所有严格小于 x 的矩阵。见 [`first_question`](Proof/R5IBOrderFinal.lean#L87)。
 
+## 不同矩阵之间的比较
+
+取 IBMS 标准矩阵 A 和普通 BMS 标准矩阵 D。把 A 的列按原顺序映入 D，可以跳过一些列。若 A 中每条父边都映成 D 中同一行上的非空父链，则
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/embedding-dark.svg">
+    <img alt="ρ_I(A) ≤ ρ_B(D)." src="equations/embedding-light.svg">
+  </picture>
+</p>
+
+[`native`](Proof/R5IBBranch.lean#L105-L110) 只要求 A 在 IBMS 中标准、D 在普通 BMS 中标准。当两矩阵相同且取恒等映射时，就得到上节的结论。[证明导读](DEFINITIONS.md#保持祖先关系的列映射)说明如何在展开时延续这个映射。
+
 ## n ≥ 3 的严格区间
 
 对每个 n ≥ 3，取下面两个 0-Y 串，并用 P、H 同时表示它们编码得到的矩阵。

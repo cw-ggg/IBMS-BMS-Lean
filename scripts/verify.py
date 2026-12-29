@@ -56,6 +56,11 @@ GROUPS = [
     ('R5IBTreeRebuild', 'ZeroY.IBMS.Tree', 'rebuild_body'),
     ('R5IBFour', 'ZeroY.IBMS.Price',
      'Fit.ready ready_child parallel_front rebuild wide_copy four_closed native_four_k native_four'),
+    ('R5IBBranchMap', 'ZeroY.IBMS.Branch', 'embeds_iff of_same Graph.copied_columns'),
+    ('R5IBBranchCopy', 'ZeroY.IBMS.Branch', 'Graph.aligned Graph.context Graph.adjust'),
+    ('R5IBBranch', 'ZeroY.IBMS.Branch', 'simulate simulate_path ordinary_rank_le ranks native'),
+    ('R5IBBranchLift', 'ZeroY.IBMS.Branch',
+     'lift_bottom lift_rows lift_parent lift_ancestor lift_outer Embeds.lift lifted_ranks'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 
