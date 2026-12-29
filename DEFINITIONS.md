@@ -130,6 +130,35 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 
 若 x 非空而没有活动位置，两侧的每个子项都等于删尾所得的串，故两侧秩各为相应删尾秩的后继。严格不等式传到删尾串，归纳后用 (α + 1) + ω = α + ω 即可。空串两侧秩均为零。这就证明了[展开秩的二分结论](Proof/R5IBAscentDistance.lean#L33-L50)。对共同标准矩阵，[`native` 与 `strict_iff`](Proof/R5IBAscentDistance.lean#L55-L64) 把结论转回两个生成域中严格初段的序型。
 
+## 半开区间上的严格性判据
+
+取 n ≥ 3，记 k = n + 1。左端 P 的串为 (1,k,k + 2,k)，右端 Q 的串为 (1,k,k(k + 1)/2)。[`start_raw`、`right_raw`](Proof/R5IBThresholdNative.lean#L13-L20) 给出补零后的矩阵
+
+- P = (0)(1<sup>n</sup>)(2,1)(1<sup>n</sup>)
+- Q = (0)(1<sup>n</sup>)(2<sup>n</sup>)
+
+右端是种子 (1,k + 1) 的第 2 项。它[在两域均标准](Proof/R5IBThresholdCap.lean#L22-L29)。由底行向上，在第 r 行，后两列分别取值 k − r 和 (k − r)(k − r + 1)/2，直到 r = k − 2。因此两列的父链深度始终分别为 1 和 2，[矩阵高度](Proof/R5IBThresholdCap.lean#L68)为 k − 1。
+
+称串 x 有活动位置，是指展开时存在活动行和坏根，活动行可以为 0。记 I(x,m)、E(x,j) 为两种展开的子项，R 表示合法串的展开秩。对 [P,Q) 内的每个有活动位置的共同标准串 x，考虑下式
+
+**存在 j，使所有 m 都满足 R<sub>I</sub>(I(x,m)) &lt; R<sub>B</sub>(E(x,j))。**
+
+这里 j 可以随 x 变化。定理 [`native_test`](Proof/R5IBThresholdNative.lean#L22) 证明，此条件对所列各点成立，当且仅当整个 [P,Q) 中的所有共同标准矩阵都满足严格秩比较。
+
+判据由三步得到。
+
+1. [固定下标](Proof/R5IBThresholdGap.lean#L11-L22)。有活动位置时，普通子项的秩严格递增且共尾。如果 R<sub>I</sub>(x) &lt; R<sub>B</sub>(x)，就能找出一个普通子项，其秩超过 R<sub>I</sub>(x)。反过来，统一的普通子项上界控制所有 IBMS 子项的后继秩，因而也控制它们的上确界。这个上界本身严格小于普通母项的秩。
+2. [删去没有活动位置的末列](Proof/R5IBThresholdCriterion.lean#L50-L67)。这时两侧的秩在删尾后都各减去最后一个后继步。左端 P 有活动位置，普通秩是极限序数，所以删尾不会从区间内越过左端。重复此过程即可把严格比较归结到有活动位置的点。
+3. [返回矩阵](Proof/R5IBThresholdCriterion.lean#L69)。两端在普通域内标准，因此可用普通秩的区间判定成员资格。对共同标准点，两侧展开秩分别等于相应矩阵的严格初段序型。
+
+还可用[两列相互共尾](Proof/R5IBThresholdCriterion.lean#L18-L23)判等。在有活动位置的点上，两秩相等当且仅当对每个普通下标 j，都存在 IBMS 下标 m，使 R<sub>B</sub>(E(x,j)) ≤ R<sub>I</sub>(I(x,m))。
+
+### 两个不同端点之间的比较
+
+把普通端点改成 a，IBMS 端点改成 b。若 a 有活动位置且 b 非空，[`varying_index`](Proof/R5IBThresholdGap.lean#L26-L42) 证明 R<sub>I</sub>(b) ≤ R<sub>B</sub>(a) 等价于对每个 m 存在 j，使 R<sub>I</sub>(I(b,m)) &lt; R<sub>B</sub>(E(a,j))。此处 j 可随 m 变化。当 a &lt; b 且二者共同标准时，这个非严格交叉界就能推出[闭区间内每个共同标准式的严格比较](Proof/R5IBThresholdGap.lean#L46-L62)。在左端用 IBMS 秩的严格递增性，在右端用普通秩的严格递增性。
+
+取 n = 3。从 Q = (1,4,10) 取下标 2 得到 (1,4,9,16)，把末项降至 8 后取下标 1 得到 b = (1,4,9,7,12)。两侧都能沿这条路径下降，且在 b 上两种展开对每个参数都相同。[`fourth` 和 `fifth`](Proof/R5IBThresholdHigh.lean#L18-L58) 还给出末项分别在 1 到 16 和 1 到 12 之间的两族共同标准串。令 a = (1,4,9)。[`tip_criterion` 和 `tip_interval`](Proof/R5IBThresholdGap.lean#L73) 给出这个具体区间上逐项比较的等价式及其推论，后者以逐项界为前提。
+
 ## 从左端点得到一般严格界
 
 令 2 ≤ d ≤ k − 2，在 0-Y 中取

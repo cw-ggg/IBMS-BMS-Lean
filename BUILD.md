@@ -57,6 +57,6 @@ python3 -B scripts/verify.py -j 2
 
 ## 本版核验结果
 
-Lean 4.33.1 重编 109 个本地模块，3,022 条记录对应的 3,016 个不同声明全部通过公理审计和联合重放。`ZeroY.IBMS.first_question`、`ZeroY.IBMS.Price.native_four`、`ZeroY.IBMS.Branch.native`、`ZeroY.IBMS.LocalFreeze.formula`、`ZeroY.IBMS.Ascent.native`、`ZeroY.IBMS.Ascent.path_iff`、`ZeroY.IBMS.Closed.C.descendant`、`ZeroY.IBMS.Deep.identity` 等 216 个入口的依赖从空环境重放，共核对 14,241 个类型和 13,248 个完整值，零跳过。所用公理限于 `propext`、`Classical.choice`、`Quot.sound` 的子集。
+Lean 4.33.1 重编 114 个本地模块，3,113 条记录对应的 3,107 个不同声明全部通过公理审计和联合重放。`ZeroY.IBMS.first_question`、`ZeroY.IBMS.Price.native_four`、`ZeroY.IBMS.Branch.native`、`ZeroY.IBMS.LocalFreeze.formula`、`ZeroY.IBMS.Ascent.native`、`ZeroY.IBMS.Ascent.path_iff`、`ZeroY.IBMS.Closed.C.descendant`、`ZeroY.IBMS.Deep.identity`、`ZeroY.IBMS.Threshold.native_test` 等 245 个入口的依赖从空环境重放，共核对 14,336 个类型和 13,343 个完整值，零跳过。所用公理限于 `propext`、`Classical.choice`、`Quot.sound` 的子集。
 
-上游 234 个模块另行复编。单独重放整个上游时，有 29 个由编译器生成的运行时实现不进入内核重放。这些实现都不在上面 216 个入口的依赖闭包内。
+上游 234 个模块另行复编。单独重放整个上游时，有 29 个由编译器生成的运行时实现不进入内核重放。这些实现都不在上面 245 个入口的依赖闭包内。

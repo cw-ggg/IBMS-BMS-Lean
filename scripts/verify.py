@@ -89,6 +89,11 @@ GROUPS = [
     ('R5IBDeepChoice', 'ZeroY.IBMS.Deep', 'choice unique identity certificate bound'),
     ('R5IBDeep', 'ZeroY.IBMS.Deep', 'phase_valid phase_top phase_parent head_parent phase_diff phase_high_parent phase_anchors phase_pair phase_exit'),
     ('R5IBDeepExample', 'ZeroY.IBMS.Deep.Example', 'prior_candidate prior_rejected pair_formula single_formula'),
+    ('R5IBThresholdHigh', 'ZeroY.IBMS.Threshold', 'Link.trans ten_two fourth branch_step branch_ordinary tip_ordinary fifth tip_path descendants'),
+    ('R5IBThresholdGap', 'ZeroY.IBMS.Threshold', 'fixed_index varying_index interval tip_matrix tip_criterion tip_interval'),
+    ('R5IBThresholdCriterion', 'ZeroY.IBMS.Threshold', 'active_uniform active_equal reduction reduction_matrix'),
+    ('R5IBThresholdCap', 'ZeroY.IBMS.Threshold', 'triangle_succ triangle_gt cap_values cap_common cap_site cap_height cap_matrix'),
+    ('R5IBThresholdNative', 'ZeroY.IBMS.Threshold', 'start_raw right_raw native_test'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 
