@@ -1,5 +1,13 @@
 # IBMS-BMS-Lean 的源码与离线复建
 
+## 定义与参考文献
+
+- **IBMS** 采用 Phyrion 的 [0-Y Assistant](https://0y.googology.top/) 中的坏根直连版。固定版本的[入口](https://github.com/Phyrion1343/0-Y_Assistant/blob/88c4508f9dfb010c0ba290eda988352a9b022b6c/index.html#L1911)、[候选边条件](https://github.com/Phyrion1343/0-Y_Assistant/blob/88c4508f9dfb010c0ba290eda988352a9b022b6c/index.html#L700-L709)、[来源检查](https://github.com/Phyrion1343/0-Y_Assistant/blob/88c4508f9dfb010c0ba290eda988352a9b022b6c/index.html#L750-L803)及[字典序选择](https://github.com/Phyrion1343/0-Y_Assistant/blob/88c4508f9dfb010c0ba290eda988352a9b022b6c/index.html#L957-L976)共同指定本文所用的展开。对应的数学规则见[定义导读](DEFINITIONS.md#第三档如何确定一次展开)。
+- **冻结规则与证书** 见 Phyrion 的[《两种冻结展开的良序与终止形式化》](https://github.com/Phyrion1343/0Y-Well-Ordering-Lean/blob/0d73014c976efbb5522f9531016cd9d0c85d106c/formalization/NoLift.md)和[《从展开终止到后代集字典序良序》](https://github.com/Phyrion1343/0Y-Well-Ordering-Lean/blob/0d73014c976efbb5522f9531016cd9d0c85d106c/formalization/NoLiftLexicographic.md)。这两篇文稿及上面的网页用来说明数学来源，Lean 构建所需的输入另列于下表。
+- **普通 BMS** 的[展开与种子](https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean/blob/bae7e3d741f24a56d80da9b99c1345562cd10c2d/YesMetaZFC/BMS/Reference.lean#L254-L278)和[生成域](https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean/blob/bae7e3d741f24a56d80da9b99c1345562cd10c2d/YesMetaZFC/BMS/Generation.lean#L41-L46)取自 EgoFakeFantasy 的 `BMS-Well-Ordering-Lean`。0-Y 与 BM4 的转换见 Phyrion 的[等价证明](https://github.com/Phyrion1343/0Y-Well-Ordering-Lean/blob/0d73014c976efbb5522f9531016cd9d0c85d106c/0Y-BMS-equivalence-proof.md)和[对应的 Lean 定理](https://github.com/Phyrion1343/WO-PTO-Lean/blob/b4dc2463930f30eea58652e6055ad94e9380e1be/ZeroY/Dynamics/Equivalence.lean#L54)。
+
+## Lean 依赖
+
 [上游锁](scripts/upstream-lock.json) 记录 Lean 4.33.1 下所需的 234 个上游模块。每项给出快照内路径、源码原始字节的 SHA-256 和 Lean 解析的直接导入（含隐式 `Init`，按首次出现顺序去重）。`rootOptions` 给出各源码根的编译选项。
 
 | 输入目录 | 公开快照 | 模块 |

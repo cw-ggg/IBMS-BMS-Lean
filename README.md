@@ -1,5 +1,7 @@
 # IBMS 与普通 BMS 的秩比较
 
+**IBMS 的定义来自 Phyrion。** 本文采用 [0-Y Assistant](https://0y.googology.top/) 的[第三档「无提升(1,4,9,13,9提升)」](https://github.com/Phyrion1343/0-Y_Assistant/blob/88c4508f9dfb010c0ba290eda988352a9b022b6c/index.html#L141-L142)。见 Phyrion 的[坏根直连版定义](https://github.com/Phyrion1343/0Y-Well-Ordering-Lean/blob/0d73014c976efbb5522f9531016cd9d0c85d106c/formalization/NoLift.md)和[该档的展开与选择源码](https://github.com/Phyrion1343/0-Y_Assistant/blob/88c4508f9dfb010c0ba290eda988352a9b022b6c/index.html#L685-L1007)。本仓库把这一确定选择规则写成 Lean 数学定义，并证明它与普通 BMS 的秩比较。
+
 ## 共同标准矩阵的秩
 
 **每个共同标准矩阵 x 都满足 ρ<sub>I</sub>(x) ≤ ρ<sub>B</sub>(x)。**
@@ -75,6 +77,6 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
 
 ## 规则与证明
 
-IBMS 采用 Phyrion 的 [0-Y Assistant](https://0y.googology.top/) 第三档「无提升(1,4,9,13,9提升)」的数学定义，使用精确整数和无预算限制的搜索。普通 BMS 采用 BM4 完整坏部展开。证明用 Lean 4 形式化。
+IBMS 使用精确整数及无预算限制的搜索。[规则与网页的对应](DEFINITIONS.md#规则版本)说明了形式化的范围。普通 BMS 采用 [BM4 的完整坏部展开](https://github.com/EgoFakeFantasy/BMS-Well-Ordering-Lean/blob/bae7e3d741f24a56d80da9b99c1345562cd10c2d/YesMetaZFC/BMS/Reference.lean#L254-L276)，两种表示的转换沿用 Phyrion 的[《0-Y 与 BM4 的等价及 0-Y 良序性》](https://github.com/Phyrion1343/0Y-Well-Ordering-Lean/blob/0d73014c976efbb5522f9531016cd9d0c85d106c/0Y-BMS-equivalence-proof.md)。
 
 [定义与证明导读](DEFINITIONS.md) · [源码与版本](SOURCES.md) · [构建与核验](BUILD.md) · [Lean 证明](Proof/)
