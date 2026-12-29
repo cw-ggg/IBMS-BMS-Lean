@@ -28,6 +28,8 @@ $$
 L=(0)(1,1)(2,1)(1,1),\qquad U=(0)(1,1)(2,2).
 $$
 
-两端都共同标准，$L<U$ 且 $\rho_I(L)=\rho_B(L)$。实际上，在以 $U$ 为上界的整个闭初段中，两域逐点相同。见 [`Strict.n2_counterexample` 与 `Strict.n2_not_strict`](Proof/R5IBStrict.lean)。若只问 $n\geq 3$，本仓库未判定整个区间的严格性。
+两端都共同标准，$L<U$ 且 $\rho_I(L)=\rho_B(L)$。实际上，在以 $U$ 为上界的整个闭初段中，两域逐点相同。见 [`Strict.n2_counterexample` 与 `Strict.n2_not_strict`](Proof/R5IBStrict.lean)。
+
+**对每个 $n\ge 3$，左端点均共同标准且满足严格不等式。** 见 [`Gap.native_endpoint`](Proof/R5IBGapMatrix.lean#L104)。[一般定理](DEFINITIONS.md#从左端点得到一般严格界)同时覆盖了第三列为一个二接多个一的情形。限制到 $n\ge3$ 后，整个半开区间的严格性仍待判定。
 
 [定义与证明导读](DEFINITIONS.md) · [来源与版本](SOURCES.md) · [构建与核验](BUILD.md) · [Lean 证明](Proof/)

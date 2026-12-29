@@ -39,3 +39,21 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 普通展开的良基性来自 [TBMS-1Y-Lean 版本 be6ab82](https://github.com/Phyrion1343/TBMS-1Y-Lean/blob/be6ab829f27091d9d98b2e09d3d5532cc7a159e2/formalization/Normalization/ZeroYNormalization/Rank.lean) 的 `ZeroY.Normalization.step_wellFounded`。[`simulate_I`](Proof/R5IBOrderIBMS.lean) 用非空普通展开路径模拟一步 IBMS，保持父边到祖先的包含关系，由此证明 [`rank_le`](Proof/R5IBOrderIBMS.lean) 给出的展开秩上界。[`generated_typein` 与 `ordinary_typein`](Proof/R5IBOrderGenerated.lean) 把展开秩转成各自生成域中的位置。[`first_question`](Proof/R5IBOrderFinal.lean) 只要求同一矩阵在两边都标准，分别比较两域全部严格前驱的序型，无须假设生成域包含关系。
 
 [首页](README.md) 的 $n=2$ 两端对应 $L=(1,3,5,3)$ 和 $U=(1,3,6)$。两边从 $(1,4)$ 取参数 2 到达 $U$，再按 `2,1,0,0,1,1,0,0,1,0` 到达 $L$。[`same_domain`](Proof/R5IBStrictDirect.lean) 证明直到 $U$ 的两域都恰好由从 $U$ 经过有限次普通展开可达的串给出。[`closed_domain_eq` 与 `same_rank`](Proof/R5IBStrict.lean) 因而给出整个闭初段的域相等和逐点同秩。这里 `Strict.iRank` 带有不超过 $U$ 的证明参数，所取的仍是整个 IBMS 域内的严格初段。
+
+## 从左端点得到一般严格界
+
+令 $2\le d\le k-2$，在 0-Y 中取
+
+$$
+A=(1,k,k+d,k),\qquad b=\frac{k(k-1)}2+1,\qquad S=(1,k,k+d,k-1,b,b+d,b).
+$$
+
+[`StrictPath.common`](Proof/R5IBPath.lean) 证明两种规则都能生成 $A$，并给出了从 $A$ 到 $S$ 的普通严格下降。对任意合法串，[`greedy_iff_strict`](Proof/R5IBPathBase.lean) 把来源筛查中的贪心路径与普通的非空有限展开路径联系起来。
+
+[`choice` 与 `unique`](Proof/R5IBGap.lean#L14-L24) 确定正参数下选出的冻结集。按 [`identity`](Proof/R5IBGap.lean#L25)，所有 $m\ge0$ 都有 $I(A,m+1)=E(S,m)$。这里 $I$ 表示指定 IBMS 操作，$E$ 表示普通 BMS 操作。再用零号子项与正参数子项的前缀关系，得到
+
+$$
+\rho_I(A)\le\rho_B(S)<\rho_B(A).
+$$
+
+[`native`](Proof/R5IBGapMatrix.lean#L95) 给出补零矩阵的原生形式。四列依次为 $k-1$ 个零、$k-1$ 个一、一个二接 $d-1$ 个一并补足零、$k-1$ 个一。取 $k=n+1$、$d=2$ 就得到 [`native_endpoint`](Proof/R5IBGapMatrix.lean#L104)。

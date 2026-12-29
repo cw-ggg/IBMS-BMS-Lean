@@ -37,6 +37,7 @@
   "roots": [
     "ZeroY.Dynamics.Prefix",
     "ZeroY.Expansion.Conjugacy",
+    "ZeroY.Forest.Blocker",
     "ZeroY.Forest.Stack",
     "ZeroY.Structural.ExpansionParents",
     "ZeroYNormalization.Rank"

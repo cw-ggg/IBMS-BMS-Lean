@@ -32,6 +32,10 @@ GROUPS = [
      'n2_counterexample n2_not_strict endpoints_as_written closed_domain_eq strict_domain_eq same_rank'),
     ('R5IBStrictDirect', 'ZeroY.IBMS.Strict', 'both_runs'),
     ('R5IBCoreStable', 'ZeroY.IBMS', 'I_prefix'),
+    ('R5IBPathBase', 'ZeroY.IBMS.StrictPath', 'greedy_iff_strict'),
+    ('R5IBPath', 'ZeroY.IBMS.StrictPath', 'common common_four greedy'),
+    ('R5IBGap', 'ZeroY.IBMS.Gap', 'choice unique identity strict_rank strict endpoint'),
+    ('R5IBGapMatrix', 'ZeroY.IBMS.Gap', 'native native_endpoint'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 
