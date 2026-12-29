@@ -36,6 +36,12 @@ GROUPS = [
     ('R5IBPath', 'ZeroY.IBMS.StrictPath', 'common common_four greedy'),
     ('R5IBGap', 'ZeroY.IBMS.Gap', 'choice unique identity strict_rank strict endpoint'),
     ('R5IBGapMatrix', 'ZeroY.IBMS.Gap', 'native native_endpoint'),
+    ('R5IBTreeChoice', 'ZeroY.IBMS.Tree', 'put_I'),
+    ('R5IBPricePath', 'ZeroY.IBMS.Price', 'right_path'),
+    ('R5IBPriceJoin', 'ZeroY.IBMS.Price', 'join_mono copies_mono'),
+    ('R5IBPriceRank', 'ZeroY.IBMS.Price', 'sandwich_matrix'),
+    ('R5IBPriceThree', 'ZeroY.IBMS.Price', 'three_bound three_common three_interval'),
+    ('R5IBPriceNative', 'ZeroY.IBMS.Price', 'native_interval native_three native_n'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 

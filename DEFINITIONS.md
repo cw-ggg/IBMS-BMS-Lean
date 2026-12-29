@@ -57,3 +57,17 @@ A=(1,k,k+d,k),\qquad b=\frac{k(k-1)}2+1,\qquad S=(1,k,k+d,k-1,b,b+d,b).
 ```
 
 [`native`](Proof/R5IBGapMatrix.lean#L95) 给出补零矩阵的原生形式。四列依次为 $`k-1`$ 个零、$`k-1`$ 个一、一个二接 $`d-1`$ 个一并补足零、$`k-1`$ 个一。取 $`k=n+1`$、$`d=2`$ 就得到 [`native_endpoint`](Proof/R5IBGapMatrix.lean#L104)。
+
+## 严格性延伸到一个闭区间
+
+沿用 $`2\le d\le k-2`$ 和 $`A=(1,k,k+d,k)`$。记 $`H=A\frown(3)`$，这里的 $`3`$ 是在 0-Y 串末尾添加的一项。端点用 [`encodeRaw`](Proof/R5IBPriceNative.lean#L30-L31) 转为矩阵。两端在两套规则下都标准，并且
+
+```math
+\rho_I(H)<\rho_B(A).
+```
+
+证明先用 [`right_path`](Proof/R5IBPricePath.lean#L105) 找到一个串 $`s`$，满足 $`\rho_I(A)\le\rho_B(s)`$。从 $`A`$ 作非空的普通展开可以到达 $`s\frown(3,k+3,k+d+3,k+3,7)`$。截去尾部保留 $`s\frown(3)`$，仍严格低于 $`A`$。
+
+接下来比较两边同时添一项 $`3`$ 后的秩。[`put_I`](Proof/R5IBTreeChoice.lean#L68) 核对局部平移后冻结、来源查验与最小选择在拼接处的行为。[`three_compare`](Proof/R5IBPriceThree.lean#L99) 对展开下标归纳，得到 $`\rho_I(H)\le\rho_B(s\frown(3))`$。连同前面的严格路径就得到所需的端点不等式。
+
+对共同标准矩阵 $`x`$，若 $`A\le x\le H`$，两侧分别利用本域内的单调性即得 $`\rho_I(x)<\rho_B(x)`$。见 [`sandwich_matrix`](Proof/R5IBPriceRank.lean#L73) 和 [`native_three`](Proof/R5IBPriceNative.lean#L30)。取 $`d=2`$、$`k=n+1`$，就得到原问题中每个 $`n\ge3`$ 的左端点及这一段闭区间。
