@@ -12,48 +12,48 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 
 `encode` 把各行各列的父链长度写入矩阵。每对圆括号表示一列，列尾按零补齐，零列保留。`MatrixLt` 从左到右比列，列内从第 0 行起比，真前缀较小。故 `(0)` 和 `(0,0)` 表示同一列。`decode` 从全 1 行沿父边逐层向下累加。编码保序且可逆，但可逆性本身不足以判定标准性。
 
-普通侧用 BM4 原生的 `YesMetaZFC.BMS.Generated`，见[版本锁定文件](scripts/upstream-lock.json)中的 `YesMetaZFC`。用 $E(s,m)$ 表示普通展开在 0-Y 串上的写法 `expandY`。上游 [WO-PTO-Lean 版本 b4dc246](https://github.com/Phyrion1343/WO-PTO-Lean/tree/b4dc2463930f30eea58652e6055ad94e9380e1be/ZeroY) 的 `encode_expandY`、`encode_lt_iff` 和 `generated_encode_iff` 分别给出展开交换、保序与标准性对应。
+普通侧用 BM4 原生的 `YesMetaZFC.BMS.Generated`，见[版本锁定文件](scripts/upstream-lock.json)中的 `YesMetaZFC`。用 $`E(s,m)`$ 表示普通展开在 0-Y 串上的写法 `expandY`。上游 [WO-PTO-Lean 版本 b4dc246](https://github.com/Phyrion1343/WO-PTO-Lean/tree/b4dc2463930f30eea58652e6055ad94e9380e1be/ZeroY) 的 `encode_expandY`、`encode_lt_iff` 和 `generated_encode_iff` 分别给出展开交换、保序与标准性对应。
 
 ## 第三档如何确定一次展开
 
-令 $m$ 为复制次数。空串保持为空，$m=0$ 或末列底行无父时删尾。其余情况按以下规则处理。
+令 $`m`$ 为复制次数。空串保持为空，$`m=0`$ 或末列底行无父时删尾。其余情况按以下规则处理。
 
-1. `prepare` 记末列为 $x$，从下往上找末列与父项之差首次为 1 的行 $h$，记该父列为坏根 $y$，块长为 $b=x-y$。第 $h$ 行也是末列有父的最高行，见 [`site_first`](Proof/R5IBCoreSite.lean)。只有 $0<r<h$、$y<c<x$、第 $r$ 行第 $c$ 列的**原父恰为 $y$**，且 $c$ 不在第 $r-1$ 行末列的严格祖先链上，才可冻结这条边。
-2. `expand` 对候选边集的每个子集 $F$ 构造试展开 $C_F(s,m)$。第 $h$ 行删去末列，追加 $m$ 份完整的列段 $[y,x)$。低行按复制后的父边向下求和。每块首列沿用原末列的父边，原父在 $y$ 左侧的边保持不动，冻结的边仍指向 $y$，其余父边随副本平移。空集给出普通展开 $E(s,m)$，总是合格。见 [`Candidate`、`frozenParent`、`frozen_empty`](Proof/R5IBCoreBase.lean)。
-3. 每个非空 $F$ 都须通过 `verifySource`。从 $C_F(s,3)$ 取前 $x+b+1$ 项，末项加 1 得来源串 $t$。要求 $t$ 的坏根为 $x$，最高活动行和块长不变。将 $E(t,2)$ 与三块试展开的构造过程比较，要求各行值相同，且所有 $r<h$ 行的父指针相同。
-4. 还须有当前参数的下降证书。`mountain` 从 $C_F(s,m)$ 和 $E(s,m)$ 的底行分别重建完整山脉。`verify` 要求前者每条父边都指向后者同行同列的严格祖先。若不通过，则 `ordinarySourcePath` 必须从 $s$ 经至少一步普通展开到达 $t$，每步从严格大于 $t$ 的串出发，取使结果不小于 $t$ 的最小参数，最后再核对 $E(t,m-1)=C_F(s,m)$。见 [`Accepted`](Proof/R5IBCoreRule.lean)。
+1. `prepare` 记末列为 $`x`$，从下往上找末列与父项之差首次为 1 的行 $`h`$，记该父列为坏根 $`y`$，块长为 $`b=x-y`$。第 $`h`$ 行也是末列有父的最高行，见 [`site_first`](Proof/R5IBCoreSite.lean)。只有 $`0<r<h`$、$`y<c<x`$、第 $`r`$ 行第 $`c`$ 列的**原父恰为 $`y`$**，且 $`c`$ 不在第 $`r-1`$ 行末列的严格祖先链上，才可冻结这条边。
+2. `expand` 对候选边集的每个子集 $`F`$ 构造试展开 $`C_F(s,m)`$。第 $`h`$ 行删去末列，追加 $`m`$ 份完整的列段 $`[y,x)`$。低行按复制后的父边向下求和。每块首列沿用原末列的父边，原父在 $`y`$ 左侧的边保持不动，冻结的边仍指向 $`y`$，其余父边随副本平移。空集给出普通展开 $`E(s,m)`$，总是合格。见 [`Candidate`、`frozenParent`、`frozen_empty`](Proof/R5IBCoreBase.lean)。
+3. 每个非空 $`F`$ 都须通过 `verifySource`。从 $`C_F(s,3)`$ 取前 $`x+b+1`$ 项，末项加 1 得来源串 $`t`$。要求 $`t`$ 的坏根为 $`x`$，最高活动行和块长不变。将 $`E(t,2)`$ 与三块试展开的构造过程比较，要求各行值相同，且所有 $`r<h`$ 行的父指针相同。
+4. 还须有当前参数的下降证书。`mountain` 从 $`C_F(s,m)`$ 和 $`E(s,m)`$ 的底行分别重建完整山脉。`verify` 要求前者每条父边都指向后者同行同列的严格祖先。若不通过，则 `ordinarySourcePath` 必须从 $`s`$ 经至少一步普通展开到达 $`t`$，每步从严格大于 $`t`$ 的串出发，取使结果不小于 $`t`$ 的最小参数，最后再核对 $`E(t,m-1)=C_F(s,m)`$。见 [`Accepted`](Proof/R5IBCoreRule.lean)。
 5. `run` 中的 `better` 先比合格输出的底行字典序，同值再比冻结数和按行、列排序的坐标表，取最小者。只有该输出是 [`I s m`](Proof/R5IBCore.lean) 的值。允许任选合格方案会改变生成规则。
 
-例如 `(1,4,9,13,9)` 有 $h=2$、$y=0$，没有可冻结的边。复制一次得到 `(1,4,9,13,8,14,22,29)`，见 [`probe_ordinary` 和 `probe_one`](Proof/R5IBCoreExample.lean)。
+例如 `(1,4,9,13,9)` 有 $`h=2`$、$`y=0`$，没有可冻结的边。复制一次得到 `(1,4,9,13,8,14,22,29)`，见 [`probe_ordinary` 和 `probe_one`](Proof/R5IBCoreExample.lean)。
 
 ## 有限检查能推出什么
 
-来源检查只比较三块与两块。[`VerifySource.identity`](Proof/R5IBCoreSource.lean) 由此证明对每个 $m>0$ 都有 $C_F(s,m)=E(t,m-1)$。祖先检查针对当前参数。合格性和最优选择对所有正参数一致，分别由 [`accepted_iff_first`](Proof/R5IBCoreGraph.lean) 和 [`selected_eq`](Proof/R5IBCoreStable.lean) 证明，无须额外假设。
+来源检查只比较三块与两块。[`VerifySource.identity`](Proof/R5IBCoreSource.lean) 由此证明对每个 $`m>0`$ 都有 $`C_F(s,m)=E(t,m-1)`$。祖先检查针对当前参数。合格性和最优选择对所有正参数一致，分别由 [`accepted_iff_first`](Proof/R5IBCoreGraph.lean) 和 [`selected_eq`](Proof/R5IBCoreStable.lean) 证明，无须额外假设。
 
 [`greedy_iff_bounded` 和 `subgraph_bounded`](Proof/R5IBCoreSearch.lean) 给出贪心单步搜索和祖先检查的有限界。[`greedyStep_wf`](Proof/R5IBCoreRule.lean) 排除无限贪心下降。Lean 用命题描述这些检查，用 `noncomputable` 定义最优选择，未提供网页搜索程序的可执行替代品。
 
 ## 从生成域到秩
 
-两侧都从种子 $(1,d+1)$ 即 $(0)(1^d)$ 出发，$d\geq 1$。允许有限次展开，每步参数任选自然数，也允许零步。Lean 还列出高度零种子 $(1,1)$，两边都能从 $(1,2)$ 取参数 1 得到它。普通域 $B$ 由 BM4 生成，IBMS 域 $I$ 是按确定选择生成的 `IGenerated` 串的编码像。网页 `checkStandard` 调用 `ExpansionProcess` 时把第三个参数固定为 `false`，无法认证第三档的生成性。
+两侧都从种子 $`(1,d+1)`$ 即 $`(0)(1^d)`$ 出发，$`d\geq 1`$。允许有限次展开，每步参数任选自然数，也允许零步。Lean 还列出高度零种子 $`(1,1)`$，两边都能从 $`(1,2)`$ 取参数 1 得到它。普通域 $`B`$ 由 BM4 生成，IBMS 域 $`I`$ 是按确定选择生成的 `IGenerated` 串的编码像。网页 `checkStandard` 调用 `ExpansionProcess` 时把第三个参数固定为 `false`，无法认证第三档的生成性。
 
 普通展开的良基性来自 [TBMS-1Y-Lean 版本 be6ab82](https://github.com/Phyrion1343/TBMS-1Y-Lean/blob/be6ab829f27091d9d98b2e09d3d5532cc7a159e2/formalization/Normalization/ZeroYNormalization/Rank.lean) 的 `ZeroY.Normalization.step_wellFounded`。[`simulate_I`](Proof/R5IBOrderIBMS.lean) 用非空普通展开路径模拟一步 IBMS，保持父边到祖先的包含关系，由此证明 [`rank_le`](Proof/R5IBOrderIBMS.lean) 给出的展开秩上界。[`generated_typein` 与 `ordinary_typein`](Proof/R5IBOrderGenerated.lean) 把展开秩转成各自生成域中的位置。[`first_question`](Proof/R5IBOrderFinal.lean) 只要求同一矩阵在两边都标准，分别比较两域全部严格前驱的序型，无须假设生成域包含关系。
 
-[首页](README.md) 的 $n=2$ 两端对应 $L=(1,3,5,3)$ 和 $U=(1,3,6)$。两边从 $(1,4)$ 取参数 2 到达 $U$，再按 `2,1,0,0,1,1,0,0,1,0` 到达 $L$。[`same_domain`](Proof/R5IBStrictDirect.lean) 证明直到 $U$ 的两域都恰好由从 $U$ 经过有限次普通展开可达的串给出。[`closed_domain_eq` 与 `same_rank`](Proof/R5IBStrict.lean) 因而给出整个闭初段的域相等和逐点同秩。这里 `Strict.iRank` 带有不超过 $U$ 的证明参数，所取的仍是整个 IBMS 域内的严格初段。
+[首页](README.md) 的 $`n=2`$ 两端对应 $`L=(1,3,5,3)`$ 和 $`U=(1,3,6)`$。两边从 $`(1,4)`$ 取参数 2 到达 $`U`$，再按 `2,1,0,0,1,1,0,0,1,0` 到达 $`L`$。[`same_domain`](Proof/R5IBStrictDirect.lean) 证明直到 $`U`$ 的两域都恰好由从 $`U`$ 经过有限次普通展开可达的串给出。[`closed_domain_eq` 与 `same_rank`](Proof/R5IBStrict.lean) 因而给出整个闭初段的域相等和逐点同秩。这里 `Strict.iRank` 带有不超过 $`U`$ 的证明参数，所取的仍是整个 IBMS 域内的严格初段。
 
 ## 从左端点得到一般严格界
 
-令 $2\le d\le k-2$，在 0-Y 中取
+令 $`2\le d\le k-2`$，在 0-Y 中取
 
-$$
+```math
 A=(1,k,k+d,k),\qquad b=\frac{k(k-1)}2+1,\qquad S=(1,k,k+d,k-1,b,b+d,b).
-$$
+```
 
-[`StrictPath.common`](Proof/R5IBPath.lean) 证明两种规则都能生成 $A$，并给出了从 $A$ 到 $S$ 的普通严格下降。对任意合法串，[`greedy_iff_strict`](Proof/R5IBPathBase.lean) 把来源筛查中的贪心路径与普通的非空有限展开路径联系起来。
+[`StrictPath.common`](Proof/R5IBPath.lean) 证明两种规则都能生成 $`A`$，并给出了从 $`A`$ 到 $`S`$ 的普通严格下降。对任意合法串，[`greedy_iff_strict`](Proof/R5IBPathBase.lean) 把来源筛查中的贪心路径与普通的非空有限展开路径联系起来。
 
-[`choice` 与 `unique`](Proof/R5IBGap.lean#L14-L24) 确定正参数下选出的冻结集。按 [`identity`](Proof/R5IBGap.lean#L25)，所有 $m\ge0$ 都有 $I(A,m+1)=E(S,m)$。这里 $I$ 表示指定 IBMS 操作，$E$ 表示普通 BMS 操作。再用零号子项与正参数子项的前缀关系，得到
+[`choice` 与 `unique`](Proof/R5IBGap.lean#L14-L24) 确定正参数下选出的冻结集。按 [`identity`](Proof/R5IBGap.lean#L25)，所有 $`m\ge0`$ 都有 $`I(A,m+1)=E(S,m)`$。这里 $`I`$ 表示指定 IBMS 操作，$`E`$ 表示普通 BMS 操作。再用零号子项与正参数子项的前缀关系，得到
 
-$$
+```math
 \rho_I(A)\le\rho_B(S)<\rho_B(A).
-$$
+```
 
-[`native`](Proof/R5IBGapMatrix.lean#L95) 给出补零矩阵的原生形式。四列依次为 $k-1$ 个零、$k-1$ 个一、一个二接 $d-1$ 个一并补足零、$k-1$ 个一。取 $k=n+1$、$d=2$ 就得到 [`native_endpoint`](Proof/R5IBGapMatrix.lean#L104)。
+[`native`](Proof/R5IBGapMatrix.lean#L95) 给出补零矩阵的原生形式。四列依次为 $`k-1`$ 个零、$`k-1`$ 个一、一个二接 $`d-1`$ 个一并补足零、$`k-1`$ 个一。取 $`k=n+1`$、$`d=2`$ 就得到 [`native_endpoint`](Proof/R5IBGapMatrix.lean#L104)。
