@@ -272,6 +272,21 @@ Phyrion 的[冻结展开与下降证书](https://github.com/Phyrion1343/0Y-Well-
 
 [`native_closed`](Proof/R5IBMoreSix.lean#L77-L81) 把两种端点统一写成 H。在原生矩阵上有 ρ<sub>I</sub>(H) + ω ≤ ρ<sub>B</sub>(P)。结合半开区间判据，[`remaining`](Proof/R5IBMoreWindow.lean#L53) 把待证的统一上界条件限制到 H 之后的活动点。
 
+## 两类重复与共同的普通上界
+
+设 k = n + 1 ≥ 5，P = (1,k,k + 2,k)。记 P 后接数字串 w 为 P ⌢ w。下表列出的两个端点均在两侧实际生成，且两种展开给出同一串。括号外的幂表示重复次数。
+
+| 端点 | 下标 i 的子项 | 普通上界的证明 |
+| --- | --- | --- |
+| [P ⌢ (4,6,5)](Proof/R5IBNextInterval.lean#L10-L27) | P ⌢ (4,6)<sup>i+1</sup> | [`uniform_pairs`](Proof/R5IBNextCompare.lean#L96) |
+| [P ⌢ (4,6,7)](Proof/R5IBNextRowsInterval.lean#L10-L28) | P ⌢ (4) ⌢ (6)<sup>i+1</sup> | [`uniform_rows`](Proof/R5IBNextRowsCompare.lean#L66) |
+
+在第一行，[每添一对 (4,6)](Proof/R5IBNextCompare.lean)，就在普通侧沿一段可达路径构造对应的块。在第二行，根 4 可以带任意多个叶 6。[`Rows`](Proof/R5IBNextRows.lean#L9-L20) 记录各个根的叶数和附带的标签。相邻两组的叶数只能减少或保持不变。叶数相等时，后一个普通标签须能从前一个标签下降得到。[对标签及末叶的比较](Proof/R5IBNextRowsPay.lean)和[普通路径的构造](Proof/R5IBNextRowsCompare.lean)将整个比较归结为普通秩的下降归纳。
+
+在每一行中，都有一个从 P 经非空普通路径到达的 z，使所有子项的 IBMS 秩不超过 z 的普通秩。第 i 个子项是第 i + 1 个子项的真前缀，因此各子项的 IBMS 秩都严格小于这个固定上界。对各子项的后继秩取上确界，得到端点的 IBMS 秩**不超过** z 的普通秩，后者严格小于 P 的普通秩。详见 [`first_cost`](Proof/R5IBNextInterval.lean#L28) 和 [`rows_cost`](Proof/R5IBNextRowsInterval.lean#L29)。
+
+另有一个[共同标准性定理](Proof/R5IBNextEnds.lean#L101)。当 1 ≤ t ≤ k + 5 时，P ⌢ (4,t) 在两侧都标准。对 t = 7，[`origin_seven`](Proof/R5IBNextOrigin.lean#L42-L45) 给出确定的冻结方案及逐项公式。其下标 m + 1 的 IBMS 子项，恰是 P ⌢ (4,6,k + 6,k + 8,k + 6,10,14) 的下标 m 的普通子项。这条公式只给出来源秩界。上表第二行的严格端点是 P ⌢ (4,6,7)。
+
 ## 三列矩阵和共同下降路径
 
 对 <i>k</i> ≥ 4，若 1 ≤ <i>t</i> ≤ <i>k</i>(<i>k</i> + 1)/2，则 (1,<i>k</i>,<i>t</i>) [在两域都标准](Proof/R5IBThreshold.lean#L10-L26)。取 <i>k</i> = 4 时，<i>t</i> 依次取 7、8、9、10，得到的矩阵末列依次为 `(2,1,1)`、`(2,2)`、`(2,2,1)`、`(2,2,2)`，省略列末的零。这四个点的两种[单步展开](Proof/R5IBThreeColumns.lean#L22-L47)在每个参数下相同。

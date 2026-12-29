@@ -107,6 +107,21 @@ GROUPS = [
     ('R5IBMoreLabels', 'ZeroY.IBMS.More', 'Blocks.paid paired_compare'),
     ('R5IBMoreSix', 'ZeroY.IBMS.More', 'six_room compare_six six_bound interval_six native_four_six native_closed'),
     ('R5IBMoreWindow', 'ZeroY.IBMS.More', 'three_not_generated right_interval remaining'),
+    ('R5IBNextEnds', 'ZeroY.IBMS.Next', 'up_five seed_high common_high'),
+    ('R5IBNextOrigin', 'ZeroY.IBMS.Next', 'site_seven W_add origin_seven'),
+    ('R5IBNextRoom', 'ZeroY.IBMS.Next', 'three_up crown_ten crown_many repeat_step repeat_pre repeat_mem pair_room full_room'),
+    ('R5IBNextStack', 'ZeroY.IBMS.Next', 'Roots.high bill_floor Roots.next two_phases Roots.source Roots.first prepared prepared_source'),
+    ('R5IBNextMirror', 'ZeroY.IBMS.Next', 'canopy_pairs ready_grove ready_mirror ready_bare'),
+    ('R5IBNextPlan', 'ZeroY.IBMS.Next', 'ready_plan ready_nine ready_start ready_cover'),
+    ('R5IBNextCompare', 'ZeroY.IBMS.Next', 'ready_compare add_pair compare_pairs uniform_pairs'),
+    ('R5IBNextInterval', 'ZeroY.IBMS.Next', 'common_first first_child first_cost first_interval native_four_six_five native_first rightFirst_interval remaining_first'),
+    ('R5IBNextRows', 'ZeroY.IBMS.Next', 'row_floor wing_floor Rows.bases Rows.sevens Rows.left_prefix Rows.duplicate followsRow.descend followsRow.lower row_at wing_at'),
+    ('R5IBNextRowsOrigin', 'ZeroY.IBMS.Next', 'stem_step row_root rows_block row_label row_block_tag Rows.block_eq Rows.four_prefix Rows.formula'),
+    ('R5IBNextRowsMirror', 'ZeroY.IBMS.Next', 'many_nine Rows.grove Rows.mirror Rows.bare'),
+    ('R5IBNextRowsPlan', 'ZeroY.IBMS.Next', 'row_step Rows.right_sevens spend_nine Rows.plan Rows.cover'),
+    ('R5IBNextRowsPay', 'ZeroY.IBMS.Next', 'Rows.paid row_room wing_room pay_leaf'),
+    ('R5IBNextRowsCompare', 'ZeroY.IBMS.Next', 'row_compare crown_six wings uniform_rows'),
+    ('R5IBNextRowsInterval', 'ZeroY.IBMS.Next', 'common_rows rows_child rows_cost rows_interval native_four_six_seven native_rows rightRows_interval remaining_rows'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 
