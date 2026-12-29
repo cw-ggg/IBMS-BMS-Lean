@@ -26,6 +26,24 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 
 例如 `(1,4,9,13,9)` 有 h = 2、y = 0，没有可冻结的边。复制一次得到 `(1,4,9,13,8,14,22,29)`，见 [`probe_ordinary` 和 `probe_one`](Proof/R5IBCoreExample.lean)。
 
+## 第 2 行坏根的冻结公式
+
+令 <i>x</i> 为末列，<i>y</i> 为末列在第 1、2 行共同的父列，<i>d</i> 为第 1 行在 <i>y</i> 处的值。若第 1 行在 <i>x</i> 处的值为 <i>d</i> + 2，则[活动行恰为 2](Proof/R5IBFreezeBase.lean#L31-L41)。只要输入是合法串即可。列号、行号都从 0 开始。
+
+在开区间 (<i>y</i>, <i>x</i>) 中，选择第 1 行父列为 <i>y</i> 且本行值等于 <i>d</i> + 1 的列，记这些列的第 1 行父边组成的集合为 [<i>M</i>](Proof/R5IBFreezeBase.lean#L106-L114)。对所有正参数，第三档都选择 <i>M</i>。证明先核对[来源](Proof/R5IBFreezeSource.lean#L148-L165)和[祖先证书](Proof/R5IBFreezeGraph.lean#L164-L174)，再证[每个合格方案在参数 1 时都是它的子集](Proof/R5IBFreezeChoice.lean#L41)，最后用[逐点比较和最小性](Proof/R5IBFreezeChoice.lean#L95-L150)确定唯一输出。
+
+### 从底行父树写出来源串
+
+记末列的底行父列为 <i>b</i>。按原列号递增次序，对 <i>y</i> 至 <i>x</i> − 1 各列计算新值 <i>W</i>。所需的[底行父列都在此段内](Proof/R5IBFreezeBase.lean#L43-L58)，首列单独处理。
+
+1. <i>W</i>(<i>y</i>) 等于第 <i>b</i> 列的原底值加 <i>d</i> + 1。
+2. 此后若 <i>i</i> 的底行父列为 <i>j</i>，就把第 <i>i</i> 列的第 1 行值加到 <i>W</i>(<i>j</i>) 上。沿底行父链从 <i>i</i> 到 <i>y</i>，若所经各列（含 <i>i</i>，不含 <i>y</i>）的第 1 行值都至少为 <i>d</i> + 2，就再加 1。所得即 <i>W</i>(<i>i</i>)。
+3. 将原串删尾，依次附上这段新值，再附上 <i>W</i>(<i>b</i>) + <i>d</i> + 3，即得[来源串 <i>T</i>](Proof/R5IBFreezeBlock.lean#L9-L35)。
+
+[展开公式和秩界](Proof/R5IBFreeze.lean#L9-L43)给出 I(<i>X</i>, <i>n</i> + 1) = E(<i>T</i>, <i>n</i>)。因此 <i>X</i> 的 IBMS 展开秩至多是 <i>T</i> 的普通展开秩。这里比较合法串的展开秩，换算成原生矩阵秩时还要核对相应的标准性。
+
+例如，取 `X = (1,4,6,10,13,10)`，有 <i>x</i> = 5、<i>y</i> = <i>b</i> = 2、<i>d</i> = 2。仅冻结第 1 行第 4 列的边，新块为 `(9,14,17)`，故 `T = (1,4,6,10,13,9,14,17,14)`。[实例定理](Proof/R5IBFreezeExample.lean#L11-L19)同时覆盖所有正参数。
+
 ## 有限检查能推出什么
 
 来源检查只比较三块与两块。[`VerifySource.identity`](Proof/R5IBCoreSource.lean) 由此证明对每个 m &gt; 0 都有 C<sub>F</sub>(s,m) = E(t,m − 1)。祖先检查针对当前参数。合格性和最优选择对所有正参数一致，分别由 [`accepted_iff_first`](Proof/R5IBCoreGraph.lean) 和 [`selected_eq`](Proof/R5IBCoreStable.lean) 证明，无须额外假设。
@@ -148,3 +166,12 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 </p>
 
 最后的严格号来自 A 到 s ⌢ Z 的非空普通路径。取 k = n + 1，[`native_four`](Proof/R5IBFour.lean#L93-L97) 把结论写成原生矩阵上的 [`StrictInterval`](Proof/R5IBPriceNative.lean#L11-L14)。它包含两个端点的共同标准性，以及区间内每个共同标准矩阵的严格秩不等式。
+
+## 三列矩阵和共同下降路径
+
+对 <i>k</i> ≥ 4，若 1 ≤ <i>t</i> ≤ <i>k</i>(<i>k</i> + 1)/2，则 (1,<i>k</i>,<i>t</i>) [在两域都标准](Proof/R5IBThreshold.lean#L10-L26)。取 <i>k</i> = 4 时，<i>t</i> 依次取 7、8、9、10，得到的矩阵末列依次为 `(2,1,1)`、`(2,2)`、`(2,2,1)`、`(2,2,2)`，省略列末的零。这四个点的两种[单步展开](Proof/R5IBThreeColumns.lean#L22-L47)在每个参数下相同。
+
+从这四个点中的前两个可以沿两种规则到达下列共同标准串。每条路径都含至少一步普通展开，因而终点的普通秩严格较小。
+
+- 从 (1,4,7) 出发，取参数 2 后降低末值，得到 [<i>t</i> 从 1 至 18 的全部 (1,4,6,10,13,<i>t</i>)](Proof/R5IBSupportPath.lean#L39-L49)。
+- 从 (1,4,8) 出发，先取参数 2 得 (1,4,7,10)，再取参数 2，截尾并降低末值，得到 [<i>t</i> 从 1 至 25 的全部 (1,4,7,9,13,17,20,<i>t</i>)](Proof/R5IBSupportPath.lean#L51-L61)。

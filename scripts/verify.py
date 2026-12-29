@@ -61,6 +61,18 @@ GROUPS = [
     ('R5IBBranch', 'ZeroY.IBMS.Branch', 'simulate simulate_path ordinary_rank_le ranks native'),
     ('R5IBBranchLift', 'ZeroY.IBMS.Branch',
      'lift_bottom lift_rows lift_parent lift_ancestor lift_outer Embeds.lift lifted_ranks'),
+    ('R5IBThreshold', 'ZeroY.IBMS.Threshold', 'below_seed common no_freeze'),
+    ('R5IBThreeColumns', 'ZeroY.IBMS.Threshold', 'encoded same_children native'),
+    ('R5IBSupport', 'ZeroY.IBMS.Threshold', 'chain_step chain_ordinary chain_two seven_two'),
+    ('R5IBSupportPath', 'ZeroY.IBMS.Threshold', 'chain_below descend below_seven below_eight'),
+    ('R5IBFreezeBase', 'ZeroY.IBMS.LocalFreeze', 'Site.site memM Site.allowed'),
+    ('R5IBFreezeBlock', 'ZeroY.IBMS.LocalFreeze', 'W_root W_step dparent'),
+    ('R5IBFreezeRows', 'ZeroY.IBMS.LocalFreeze', 'drow dtop dsite'),
+    ('R5IBFreezeSource', 'ZeroY.IBMS.LocalFreeze', 'source_eq verified'),
+    ('R5IBFreezeGraph', 'ZeroY.IBMS.LocalFreeze', 'subgraph accepted'),
+    ('R5IBFreezeChoice', 'ZeroY.IBMS.LocalFreeze', 'only trial_le choice unique'),
+    ('R5IBFreeze', 'ZeroY.IBMS.LocalFreeze', 'identity first_block certificate bound formula'),
+    ('R5IBFreezeExample', 'ZeroY.IBMS.LocalFreeze.Example', 'internal_formula empty_formula'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 
