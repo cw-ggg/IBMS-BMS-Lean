@@ -79,6 +79,16 @@ GROUPS = [
     ('R5IBAscent', 'ZeroY.IBMS.Ascent', 'take zero simulate step_up strict path rank_lt'),
     ('R5IBAscentRank', 'ZeroY.IBMS.Ascent', 'active between gap spacing bound reflect rank_iff path_iff'),
     ('R5IBAscentDistance', 'ZeroY.IBMS.Ascent', 'no_site distance rank_cases native strict_iff four'),
+    ('R5IBClosed', 'ZeroY.IBMS.Closed', 'C.edge C.top C.graph Graph.closed C.height C.take expand_of_prefix C.expand C.column of_columns C.source C.site C.direct C.descendant C.child'),
+    ('R5IBClosedNine', 'ZeroY.IBMS.Closed', 'nine_outside nine_child nine_descendant seven_choice'),
+    ('R5IBDeepBase', 'ZeroY.IBMS.Deep', 'Site.one Site.prevOne Site.two Site.site last_not_candidate sibling_diff'),
+    ('R5IBDeepExclude', 'ZeroY.IBMS.Deep', 'earlier_bound source_reject no_sibling_freeze'),
+    ('R5IBDeepOnly', 'ZeroY.IBMS.Deep', 'high_cases only'),
+    ('R5IBDeepSource', 'ZeroY.IBMS.Deep', 'verified'),
+    ('R5IBDeepGraph', 'ZeroY.IBMS.Deep', 'accepted'),
+    ('R5IBDeepChoice', 'ZeroY.IBMS.Deep', 'choice unique identity certificate bound'),
+    ('R5IBDeep', 'ZeroY.IBMS.Deep', 'phase_valid phase_top phase_parent head_parent phase_diff phase_high_parent phase_anchors phase_pair phase_exit'),
+    ('R5IBDeepExample', 'ZeroY.IBMS.Deep.Example', 'prior_candidate prior_rejected pair_formula single_formula'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 

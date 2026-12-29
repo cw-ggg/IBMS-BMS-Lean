@@ -44,6 +44,36 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 
 例如，取 `X = (1,4,6,10,13,10)`，有 <i>x</i> = 5、<i>y</i> = <i>b</i> = 2、<i>d</i> = 2。仅冻结第 1 行第 4 列的边，新块为 `(9,14,17)`，故 `T = (1,4,6,10,13,9,14,17,14)`。[实例定理](Proof/R5IBFreezeExample.lean#L11-L19)同时覆盖所有正参数。
 
+## 第 1 行与第 2 行同父的封闭类
+
+考虑满足以下两条条件的合法串。
+
+1. 第 2 行的每个值至多为 2。
+2. 第 2 行的每条直接父边也是第 1 行的直接父边。
+
+[`Closed.C`](Proof/R5IBClosed.lean#L8-L10) 定义了这个类。它也有[只看父边的判据](Proof/R5IBClosed.lean#L14-L51)。在第 2 行的每条边上，起点和终点的值分别为 2 和 1。若第 2 行是活动行，末列的第 1 行值恰好比坏根大 2，故可使用上面的同父冻结公式。
+
+普通展开保持此类。对于 IBMS，活动行为 2 时的正参数展开可分成构造普通来源串和一次普通展开。[`C.source`](Proof/R5IBClosed.lean#L145) 把新添的末列也计入检查，由此得到[全部参数及所有有限步的封闭性](Proof/R5IBClosed.lean#L187-L207)。
+
+(1,4,9) 的末列在两行的父列不同，但它的每个子项都在这个类内。因此 [从 (1,4,9) 经任意非空 IBMS 路径到达的串](Proof/R5IBClosedNine.lean#L17-L34)都满足这两条条件。
+
+## 第 1 行与第 2 行异父的冻结公式
+
+记底行父列为 p₀(i)，第 1 行父列为 p₁(i)，第 1 行和第 2 行值分别为 a(i)、c(i)。设末列 x 的底行父列为 b，b 的底行父列为 y，且
+
+**a(y) = d，c(y) = 1，a(b) = d + 2，a(x) = d + 4。**
+
+由[父边计算](Proof/R5IBDeepBase.lean#L9-L49)，末列在第 1 行指向 b，在第 2 行指向 y，活动行为 2。下面两条[附加条件](Proof/R5IBDeepOnly.lean#L12-L15)只约束末列位置和 y 下方的两层。
+
+- x 紧跟在 b 之后。对每个 j &lt; b，若 p₀(j) = y，则 a(j) = d + 2。
+- 对上述每个 j 及其底行孩子 i，要么 a(i) ≤ d + 1，要么 a(i) &gt; d + 2 且 i 没有底行孩子。第一种情形允许 i 的子树内有任意大的值。
+
+在这些条件下，[全部正参数的冻结集](Proof/R5IBDeepChoice.lean#L77-L94)仍恰为满足 y &lt; i &lt; x、p₁(i) = y、a(i) = d + 1 的边 (1,i)。证明的关键是[排除较早的同父列](Proof/R5IBDeepExclude.lean#L163-L184)。末列的底行父 b 不能冻结，所以它在首个复制块中的第 1 行值为 d + 5。同一底行父列的孩子从左到右，第 1 行值不增。若较早的 j 保留原值 d + 2，就与这条次序相矛盾，因而无法通过来源检查。
+
+[普通来源与秩界](Proof/R5IBDeepChoice.lean#L92-L110)对每个参数 n ≥ 0 给出 I(X,n + 1) = E(D,n) 和 R<sub>I</sub>(X) ≤ R<sub>B</sub>(D)。这里 D 为由 X 构造的普通来源串，秩为合法串的展开秩。原块从第 0 块算起。第 k 块的块首和末列在第 1 行分别取值 d + 3k 和 d + 2 + 3k。对原块中第 1 行值至多为 d + 1 的任意列 j &gt; y，j 及其底行子树内的第 1 行值在复制时均保持不变。见[逐块公式](Proof/R5IBDeep.lean#L150-L179)。
+
+例如，[对 X = (1,4,9,6,4,9)](Proof/R5IBDeepExample.lean#L34-L54)，边 (1,1) 是候选，但任何包含该边的候选集都不能通过来源检查。实际冻结集为 {(1,3)}，来源串为 (1,4,9,6,4,8,14,22,16,14,22)。这里列号从 0 开始。
+
 ## 有限检查能推出什么
 
 来源检查只比较三块与两块。[`VerifySource.identity`](Proof/R5IBCoreSource.lean) 由此证明对每个 m &gt; 0 都有 C<sub>F</sub>(s,m) = E(t,m − 1)。祖先检查针对当前参数。合格性和最优选择对所有正参数一致，分别由 [`accepted_iff_first`](Proof/R5IBCoreGraph.lean) 和 [`selected_eq`](Proof/R5IBCoreStable.lean) 证明，无须额外假设。
