@@ -94,6 +94,19 @@ GROUPS = [
     ('R5IBThresholdCriterion', 'ZeroY.IBMS.Threshold', 'active_uniform active_equal reduction reduction_matrix'),
     ('R5IBThresholdCap', 'ZeroY.IBMS.Threshold', 'triangle_succ triangle_gt cap_values cap_common cap_site cap_height cap_matrix'),
     ('R5IBThresholdNative', 'ZeroY.IBMS.Threshold', 'start_raw right_raw native_test'),
+    ('R5IBMoreSeed', 'ZeroY.IBMS.More', 'ordinary_agrees direct_agrees singles again rise seed_end common_end children'),
+    ('R5IBMorePath', 'ZeroY.IBMS.More', 'floor forest_floor forest_more witness leaves support'),
+    ('R5IBMoreSource', 'ZeroY.IBMS.More', 'w_zero w_large w_head base_four tail_four origin'),
+    ('R5IBMoreRank', 'ZeroY.IBMS.More', 'canopy piece_more canopy_many sync one_more padded uniform'),
+    ('R5IBMoreNative', 'ZeroY.IBMS.More', 'child_form end_bound interval_end interval_repeat native_end native_repeat native_four_five native_three native_distance'),
+    ('R5IBMoreSixPath', 'ZeroY.IBMS.More', 'two_up seed_six common_six crown_five above_three crown_nine'),
+    ('R5IBMoreBlocks', 'ZeroY.IBMS.More', 'Put_pre put_join put_at_node crown_shape tip_floor crown_floor Blocks.bases Blocks.sevens Blocks.left_prefix Blocks.duplicate follows.descend at_crown'),
+    ('R5IBMoreLift', 'ZeroY.IBMS.More', 'high_base four_at frozen_label block_more block_tag Blocks.block_eq Blocks.four_prefix Blocks.formula'),
+    ('R5IBMoreMirror', 'ZeroY.IBMS.More', 'Blocks.grove Blocks.mirror Blocks.bare'),
+    ('R5IBMorePlan', 'ZeroY.IBMS.More', 'seven_step Blocks.plan crown_room nine_room start_seven Blocks.cover'),
+    ('R5IBMoreLabels', 'ZeroY.IBMS.More', 'Blocks.paid paired_compare'),
+    ('R5IBMoreSix', 'ZeroY.IBMS.More', 'six_room compare_six six_bound interval_six native_four_six native_closed'),
+    ('R5IBMoreWindow', 'ZeroY.IBMS.More', 'three_not_generated right_interval remaining'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 

@@ -217,6 +217,15 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 
 ## 末尾添加 4 的严格区间
 
+先考虑只添一个 4 的情形。图中 P 和 H 在下文分别记为 A 和 H₄。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/endpoints-dark.svg">
+    <img alt="P = (1, n+1, n+3, n+1)，H = P ⌢ (4)" src="equations/endpoints-light.svg">
+  </picture>
+</p>
+
 取 d = 2、k ≥ 4，令 A = (1,k,k + 2,k)，H₄ = A ⌢ (4)。证明的关键是找到一个普通标准式，它的秩同时控制 H₄ 的所有 IBMS 子项，并且严格小于 A 的普通秩。
 
 **确定冻结后的展开。** 记 Z = (3,k + 3,k + 5,k + 3,7)。[`left_path`](Proof/R5IBPriceSource.lean#L209) 证明从 H₄ 经普通展开可达 A ⌢ Z。[`choice`](Proof/R5IBPriceChoice.lean#L75) 确定参数 1 时选中的冻结集恰为 {(1,2)}。由 [`identity`](Proof/R5IBPriceChoice.lean#L91-L93)，对所有 m ≥ 0 都有
@@ -244,6 +253,22 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 </p>
 
 最后的严格号来自 A 到 s ⌢ Z 的非空普通路径。取 k = n + 1，[`native_four`](Proof/R5IBFour.lean#L93-L97) 把结论写成原生矩阵上的 [`StrictInterval`](Proof/R5IBPriceNative.lean#L11-L14)。它包含两个端点的共同标准性，以及区间内每个共同标准矩阵的严格秩不等式。
+
+## 重复添加 4 与新的右端
+
+令 k = n + 1，P = (1,k,k + 2,k)。用 P(4)<sup>m</sup> 表示在 P 的末尾连续添加 m 个 4。下文的秩先在合法串上比较，最后才用两域的生成证明转回矩阵秩。
+
+**一个上界控制所有重复次数。** [取普通串 s](Proof/R5IBMorePath.lean#L33)，使 P 的 IBMS 秩不超过 s 的普通秩，并且 P 经非空普通路径到达 y = s ⌢ (3,k + 3,k + 6)。令 C = (3,k + 3,k + 5,k + 3)。
+
+- 对 T = P(4)<sup>m</sup>，T 后再添一个 4 的所有正参数 IBMS 子项，都来自[同一个普通来源串](Proof/R5IBMoreSource.lean#L59)。它是在 T 后接 C 和 m + 1 个 7 得到的。
+- 从 y 可经[普通路径](Proof/R5IBMorePath.lean#L102)得到 s 后接任意多份相同的块，每块由 C 后接指定数目的 7 组成。用这些块[逐次比较](Proof/R5IBMoreRank.lean#L55-L91)，得到所有已生成的 P(4)<sup>m</sup> 的 IBMS 秩都不超过 y 的普通秩。
+- 取 n = 3 时的 P(5)，或 n ≥ 4 时的 P(4,5)。它的[两侧第 m 个子项](Proof/R5IBMoreNative.lean#L12-L17)分别为 P(4)<sup>m</sup> 或 P(4)<sup>m+1</sup>。每一项都严格小于下一项，故各项的后继秩也受 y 的普通秩控制。严格号来自 P 到 y 的非空普通路径。
+
+**为什么 n = 3 要分开写。** 此时 P(4,t) 在 t ≥ 5 时比 P(5) 的每个子项都大，却比 P(5) 小。若它在任一侧标准，这就与该侧的秩递推矛盾。[`three_not_generated`](Proof/R5IBMoreWindow.lean#L10) 在两侧分别证明了这一点。
+
+**再从 5 推到 6。** 当 n ≥ 4 时，P(4,6) 也是[共同标准串](Proof/R5IBMoreSixPath.lean#L72)。普通侧取 s 后接 C 和 (8,5)，这是从 y [普通可达](Proof/R5IBMoreSixPath.lean#L79)的串。用[成对的块](Proof/R5IBMoreBlocks.lean#L15-L21)记下两侧的前缀、末端标签和普通路径。非空标签每次展开后，[`Blocks.paid`](Proof/R5IBMoreLabels.lean#L9) 都能重新给出一对块，并使右侧普通秩严格下降。标签为空时，退回前一对，再由[普通路径](Proof/R5IBMorePlan.lean)容纳末块。这给出[按右侧秩的归纳](Proof/R5IBMoreLabels.lean#L47)和[端点比较](Proof/R5IBMoreSix.lean#L23-L59)。
+
+[`native_closed`](Proof/R5IBMoreSix.lean#L77-L81) 把两种端点统一写成 H。在原生矩阵上有 ρ<sub>I</sub>(H) + ω ≤ ρ<sub>B</sub>(P)。结合半开区间判据，[`remaining`](Proof/R5IBMoreWindow.lean#L53) 把待证的统一上界条件限制到 H 之后的活动点。
 
 ## 三列矩阵和共同下降路径
 

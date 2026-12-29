@@ -34,18 +34,15 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
 
 ## n ≥ 3 的严格区间
 
-对每个 n ≥ 3，取下面两个 0-Y 串，并用 P、H 同时表示它们编码得到的矩阵。
+令 P = (1,n + 1,n + 3,n + 1)，它编码矩阵 (0)(1<sup>n</sup>)(2,1)(1<sup>n</sup>)。在 P 的 0-Y 串末尾添加下表所列的数字，得到右端 H。每行都给出一个完整闭区间。
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="equations/endpoints-dark.svg">
-    <img alt="P = (1, n+1, n+3, n+1)，H = P ⌢ (4)" src="equations/endpoints-light.svg">
-  </picture>
-</p>
+| 参数 | 添加的数字 | Lean 定理 |
+| --- | --- | --- |
+| n = 3 | 5 | [`native_three`](Proof/R5IBMoreNative.lean#L84) |
+| n ≥ 4 | 4, 6 | [`native_four_six`](Proof/R5IBMoreSix.lean#L67) |
+| n ≥ 3 | 任意正数个 4 | [`native_repeat`](Proof/R5IBMoreNative.lean#L70) |
 
-其中 P 就是矩阵 (0)(1<sup>n</sup>)(2,1)(1<sup>n</sup>)，每对圆括号表示一列，1<sup>n</sup> 表示列内连续 n 个 1。H 由 P 的 0-Y 串末尾添加 4 得到。
-
-[`native_four`](Proof/R5IBFour.lean#L93-L97) 证明 **P 和 H 均共同标准，且 H 的 IBMS 秩严格小于 P 的普通 BMS 秩。** 因此，对闭区间 [P, H] 内每个共同标准矩阵 x，都有
+**P 和 H 都是共同标准矩阵，且 H 的 IBMS 秩严格小于 P 的普通 BMS 秩。** 因此，对 [P,H] 内每个共同标准矩阵 x，都有
 
 <p align="center">
   <picture>
@@ -54,7 +51,7 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
   </picture>
 </p>
 
-结合[秩间隔定理](Proof/R5IBAscentDistance.lean#L66-L75)，整个闭区间内的共同标准矩阵都满足 ρ<sub>I</sub>(x) + ω ≤ ρ<sub>B</sub>(x)。例如，n = 3 时，这段闭区间的两个端点对应 (1,4,6,4) 与 (1,4,6,4,4)。[证明导读](DEFINITIONS.md#末尾添加-4-的严格区间)说明如何把一次冻结后的展开转成普通展开，并用同一条严格下降路径控制全部子项。
+前两行还给出[跨端点的秩间隔](Proof/R5IBMoreSix.lean#L77-L81)。对其中每个共同标准矩阵 x，均有 ρ<sub>I</sub>(x) + ω ≤ ρ<sub>I</sub>(H) + ω ≤ ρ<sub>B</sub>(P) ≤ ρ<sub>B</sub>(x)。证明见[重复添加 4 与新的右端](DEFINITIONS.md#重复添加-4-与新的右端)。
 
 另有一族[带参数的严格区间](Proof/R5IBPriceFive.lean#L91)。对所有 2 ≤ d ≤ k − 2，左端取 (1,k,k + d,k)，右端在它的末尾依次添加 3 和 5。两端共同标准，且右端的 IBMS 秩严格小于左端的普通 BMS 秩。
 
@@ -64,7 +61,7 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
 
 [P,Q) 内每个共同标准矩阵都满足严格秩比较，<strong>当且仅当</strong>对这段内每个有活动位置的共同标准串 x，都能选定一个普通子项，使它的普通秩严格大于 x 的所有 IBMS 子项的 IBMS 秩。
 
-普通下标只需在同一个 x 的子项间保持不变。[判据证明](DEFINITIONS.md#半开区间上的严格性判据)还说明了为何可以略去没有活动位置的串。
+由上面的闭区间定理，[`remaining`](Proof/R5IBMoreWindow.lean#L53) 证明只需检验前两行右端 H 之后的活动点。普通下标只需在同一个 x 的子项间保持不变。[判据证明](DEFINITIONS.md#半开区间上的严格性判据)还说明了为何可以略去没有活动位置的串。
 
 ## 第 2 行坏根的冻结公式
 
