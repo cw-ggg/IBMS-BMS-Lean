@@ -7,7 +7,7 @@
 | `ptopin/` | [Phyrion1343/WO-PTO-Lean · b4dc2463930f30eea58652e6055ad94e9380e1be](https://github.com/Phyrion1343/WO-PTO-Lean/tree/b4dc2463930f30eea58652e6055ad94e9380e1be) | 44 |
 | `tb1/` | [Phyrion1343/TBMS-1Y-Lean · be6ab829f27091d9d98b2e09d3d5532cc7a159e2](https://github.com/Phyrion1343/TBMS-1Y-Lean/tree/be6ab829f27091d9d98b2e09d3d5532cc7a159e2) | 190 |
 
-`Proof/` 直接使用 `ptopin` 的 `ZeroY.Dynamics.Prefix`、`ZeroY.Expansion.Conjugacy`、`ZeroY.Forest.Blocker`、`ZeroY.Forest.Stack` 和 `ZeroY.Structural.ExpansionParents`，以及 `tb1` 的 `ZeroYNormalization.Rank`。从这五个入口递归展开得到锁内全部模块，共 284 条内部依赖。`tb1/formalization/Normalization/ZeroYNormalization/` 取 `Bridge`、`Expansion`、`Generated` 和 `Rank`，另外 186 项来自同一快照的 `research/bms-levels-review/`，包括 `BMVerified` 及其依赖。`Proof/` 还直接导入 `Mathlib.Data.Finset.Max` 与 `Mathlib.Data.Finset.Sort`。
+`Proof/` 直接使用 `ptopin` 的 `ZeroY.Dynamics.Prefix`、`ZeroY.Expansion.Conjugacy`、`ZeroY.Forest.Blocker`、`ZeroY.Forest.Stack` 和 `ZeroY.Structural.ExpansionParents`，以及 `tb1` 的 `ZeroYNormalization.Rank`。从这六个入口递归展开得到锁内全部模块，共 284 条内部依赖。`tb1/formalization/Normalization/ZeroYNormalization/` 取 `Bridge`、`Expansion`、`Generated` 和 `Rank`，另外 186 项来自同一快照的 `research/bms-levels-review/`，包括 `BMVerified` 及其依赖。`Proof/` 还直接导入 `Mathlib.Data.Finset.Max` 与 `Mathlib.Data.Finset.Sort`。
 
 ## 输入与信任范围
 

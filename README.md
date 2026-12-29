@@ -22,13 +22,13 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="equations/endpoints-dark.svg">
-    <img alt="P = (1, n+1, n+3, n+1)，H = P ⌢ (3,5)" src="equations/endpoints-light.svg">
+    <img alt="P = (1, n+1, n+3, n+1)，H = P ⌢ (4)" src="equations/endpoints-light.svg">
   </picture>
 </p>
 
-其中 P 就是矩阵 (0)(1<sup>n</sup>)(2,1)(1<sup>n</sup>)，每对圆括号表示一列，1<sup>n</sup> 表示列内连续 n 个 1。H 由 P 的 0-Y 串末尾依次添加 3 和 5 得到。
+其中 P 就是矩阵 (0)(1<sup>n</sup>)(2,1)(1<sup>n</sup>)，每对圆括号表示一列，1<sup>n</sup> 表示列内连续 n 个 1。H 由 P 的 0-Y 串末尾添加 4 得到。
 
-**P 和 H 均共同标准，且 H 的 IBMS 秩严格小于 P 的普通 BMS 秩。** 因此，对闭区间 [P, H] 内每个共同标准矩阵 x，都有
+[`native_four`](Proof/R5IBFour.lean#L93-L97) 证明 **P 和 H 均共同标准，且 H 的 IBMS 秩严格小于 P 的普通 BMS 秩。** 因此，对闭区间 [P, H] 内每个共同标准矩阵 x，都有
 
 <p align="center">
   <picture>
@@ -37,7 +37,9 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
   </picture>
 </p>
 
-[一般定理 `native_five`](Proof/R5IBPriceFive.lean#L91) 对所有 2 ≤ d ≤ k − 2 成立。左端的 0-Y 串为 (1, k, k + d, k)，右端仍在末尾添加 3 和 5。取 k = n + 1、d = 2 即得上述结论。
+例如，n = 3 时，这段闭区间的两个端点对应 (1,4,6,4) 与 (1,4,6,4,4)。[证明导读](DEFINITIONS.md#末尾添加-4-的严格区间)说明如何把一次冻结后的展开转成普通展开，并用同一条严格下降路径控制全部子项。
+
+另有一族[带参数的严格区间](Proof/R5IBPriceFive.lean#L91)。对所有 2 ≤ d ≤ k − 2，左端取 (1,k,k + d,k)，右端在它的末尾依次添加 3 和 5。两端共同标准，且右端的 IBMS 秩严格小于左端的普通 BMS 秩。
 
 ## 规则与证明
 

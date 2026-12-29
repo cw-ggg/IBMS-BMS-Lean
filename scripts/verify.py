@@ -44,6 +44,18 @@ GROUPS = [
     ('R5IBPriceNative', 'ZeroY.IBMS.Price', 'native_interval native_three native_n'),
     ('R5IBPriceRoot', 'ZeroY.IBMS.Price', 'root_compare five_child five_compare'),
     ('R5IBPriceFive', 'ZeroY.IBMS.Price', 'five_common five_bound five_interval native_five'),
+    ('R5IBTreeCut', 'ZeroY.IBMS.Tree', 'wide_pair'),
+    ('R5IBTree', 'ZeroY.IBMS.Tree', 'copy_wide local_steps'),
+    ('R5IBLiftEmbedding', 'ZeroY.IBMS.Lift', 'finite_embedding'),
+    ('R5IBLift', 'ZeroY.IBMS.Lift', 'source_path frozen_source'),
+    ('R5IBPriceChoice', 'ZeroY.IBMS.Price', 'identity'),
+    ('R5IBPriceFour', 'ZeroY.IBMS.Price', 'four_bound four_price four_interval'),
+    ('R5IBPriceAlign', 'ZeroY.IBMS.Price', 'aligned rebuild_copies rebuilt_interval'),
+    ('R5IBPriceFit', 'ZeroY.IBMS.Price', 'fit_child Fit.one Fit.tag_value'),
+    ('R5IBTreeBody', 'ZeroY.IBMS.Tree', 'mark_old wide_body'),
+    ('R5IBTreeRebuild', 'ZeroY.IBMS.Tree', 'rebuild_body'),
+    ('R5IBFour', 'ZeroY.IBMS.Price',
+     'Fit.ready ready_child parallel_front rebuild wide_copy four_closed native_four_k native_four'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 

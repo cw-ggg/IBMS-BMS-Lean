@@ -38,7 +38,7 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 
 普通展开的良基性来自 [TBMS-1Y-Lean 版本 be6ab82](https://github.com/Phyrion1343/TBMS-1Y-Lean/blob/be6ab829f27091d9d98b2e09d3d5532cc7a159e2/formalization/Normalization/ZeroYNormalization/Rank.lean) 的 `ZeroY.Normalization.step_wellFounded`。[`simulate_I`](Proof/R5IBOrderIBMS.lean) 用非空普通展开路径模拟一步 IBMS，保持父边到祖先的包含关系，由此证明 [`rank_le`](Proof/R5IBOrderIBMS.lean) 给出的展开秩上界。[`generated_typein` 与 `ordinary_typein`](Proof/R5IBOrderGenerated.lean) 把展开秩转成各自生成域中的位置。[`first_question`](Proof/R5IBOrderFinal.lean) 只要求同一矩阵在两边都标准，分别比较两域全部严格前驱的序型，无须假设生成域包含关系。
 
-[首页](README.md) 的 n = 2 两端对应 L = (1,3,5,3) 和 U = (1,3,6)。两边从 (1,4) 取参数 2 到达 U，再按 `2,1,0,0,1,1,0,0,1,0` 到达 L。[`same_domain`](Proof/R5IBStrictDirect.lean) 证明直到 U 的两域都恰好由从 U 经过有限次普通展开可达的串给出。[`closed_domain_eq` 与 `same_rank`](Proof/R5IBStrict.lean) 因而给出整个闭初段的域相等和逐点同秩。这里 `Strict.iRank` 带有不超过 U 的证明参数，所取的仍是整个 IBMS 域内的严格初段。
+当 n = 2 时，原区间的两端对应 L = (1,3,5,3) 和 U = (1,3,6)。两边从 (1,4) 取参数 2 到达 U，再按 `2,1,0,0,1,1,0,0,1,0` 到达 L。[`same_domain`](Proof/R5IBStrictDirect.lean) 证明直到 U 的两域都恰好由从 U 经过有限次普通展开可达的串给出。[`closed_domain_eq` 与 `same_rank`](Proof/R5IBStrict.lean) 因而给出整个闭初段的域相等和逐点同秩。这里 `Strict.iRank` 带有不超过 U 的证明参数，所取的仍是整个 IBMS 域内的严格初段。
 
 ## 从左端点得到一般严格界
 
@@ -95,3 +95,33 @@ Phyrion 的 IBMS 指 [0-Y Assistant](https://0y.googology.top/) 第三档 `direc
 </p>
 
 由此，[`native_five`](Proof/R5IBPriceFive.lean#L91) 证明两个端点均共同标准，闭区间 [A,H<sub>5</sub>] 中每个共同标准矩阵都满足严格秩不等式。
+
+## 末尾添加 4 的严格区间
+
+取 d = 2、k ≥ 4，令 A = (1,k,k + 2,k)，H₄ = A ⌢ (4)。证明的关键是找到一个普通标准式，它的秩同时控制 H₄ 的所有 IBMS 子项，并且严格小于 A 的普通秩。
+
+**确定冻结后的展开。** 记 Z = (3,k + 3,k + 5,k + 3,7)。[`left_path`](Proof/R5IBPriceSource.lean#L209) 证明从 H₄ 经普通展开可达 A ⌢ Z。[`choice`](Proof/R5IBPriceChoice.lean#L75) 确定参数 1 时选中的冻结集恰为 {(1,2)}。由 [`identity`](Proof/R5IBPriceChoice.lean#L91-L93)，对所有 m ≥ 0 都有
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/four-source-dark.svg">
+    <img alt="I(H₄,m + 1) = E(A ⌢ Z,m)." src="equations/four-source-light.svg">
+  </picture>
+</p>
+
+**换掉前缀。** 由 [`right_path`](Proof/R5IBPricePath.lean#L105-L107) 选择 s，使 ρ<sub>I</sub>(A) ≤ ρ<sub>B</sub>(s)，而 A 经非空的普通展开路径到达 s ⌢ Z。要在上式中把 A 换成 s，必须控制后来每一次复制的父边和每个标签的位置。
+
+- [`finite_embedding`](Proof/R5IBLiftEmbedding.lean#L121-L126) 给有限多个标签同时赋予严格保序的序数值，并保留指定界以下的标准秩。[`source_path`](Proof/R5IBLift.lean#L132) 用这些值传递普通展开的来源路径。
+- [`ready_child`](Proof/R5IBFour.lean#L15-L25) 在实际选择的子项上核对低行和标签。[`rebuild_body`](Proof/R5IBTreeRebuild.lean#L150) 重建复制出的子树。[`parallel_front`](Proof/R5IBFour.lean#L47-L59) 保留原有兄弟子树，把末叶值减一，再沿祖先链逐层接回去。
+- [`rebuild`](Proof/R5IBFour.lean#L61-L66) 合并这两部分。[`rebuild_copies`](Proof/R5IBPriceAlign.lean#L250-L259) 同时给出普通复制与选中冻结集后复制所需的性质。于是 [`replace`](Proof/R5IBPriceInduction.lean#L82) 可以按右侧普通展开秩归纳，比较每个正参数的子项。
+
+**取共同上界。** 零号子项是正参数子项的前缀。[`common_bound`](Proof/R5IBPriceRank.lean#L57-L61) 和 [`four_bound`](Proof/R5IBPriceFour.lean#L37-L41) 因而给出
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="equations/four-dark.svg">
+    <img alt="ρ_I(H₄) ≤ ρ_B(s ⌢ Z) &lt; ρ_B(A)." src="equations/four-light.svg">
+  </picture>
+</p>
+
+最后的严格号来自 A 到 s ⌢ Z 的非空普通路径。取 k = n + 1，[`native_four`](Proof/R5IBFour.lean#L93-L97) 把结论写成原生矩阵上的 [`StrictInterval`](Proof/R5IBPriceNative.lean#L11-L14)。它包含两个端点的共同标准性，以及区间内每个共同标准矩阵的严格秩不等式。
