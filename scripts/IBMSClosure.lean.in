@@ -1,0 +1,148 @@
+import Lean.CoreM
+import Lean.Replay
+
+/-! 无外部导入的内核重放。输入环境只供取证，不充当重放的基环境。 -/
+open Lean
+namespace IBMSClosure
+
+abbrev Decls := Std.HashMap Name ConstantInfo
+
+def roots : List (Name × Name) := [-- ROOTS
+    ]
+
+def kind : ConstantInfo → String
+  | .axiomInfo _ => "axiom"
+  | .defnInfo _ => "def"
+  | .thmInfo _ => "thm"
+  | .opaqueInfo _ => "opaque"
+  | .inductInfo _ => "induct"
+  | .ctorInfo _ => "ctor"
+  | .recInfo _ => "rec"
+  | .quotInfo _ => "quot"
+
+def checkSame (a b : ConstantInfo) : IO Unit := do
+  unless a.name == b.name && kind a == kind b && a.levelParams == b.levelParams &&
+      Expr.equal a.type b.type && a.isUnsafe == b.isUnsafe && a.isPartial == b.isPartial do
+    throw <| IO.userError s!"declaration mismatch {a.name}"
+  match a.value? true, b.value? true with
+  | some v, some u => unless Expr.equal v u do throw <| IO.userError s!"value mismatch {a.name}"
+  | none, none => pure ()
+  | _, _ => throw <| IO.userError s!"missing value {a.name}"
+  match a, b with
+  | .inductInfo r, .inductInfo s =>
+    unless r.all == s.all && r.ctors == s.ctors && r.numParams == s.numParams &&
+        r.numIndices == s.numIndices && r.numNested == s.numNested && r.isRec == s.isRec &&
+        r.isReflexive == s.isReflexive do throw <| IO.userError s!"inductive {a.name}"
+  | .quotInfo r, .quotInfo s =>
+    let tag : QuotKind → Nat := fun k => match k with
+      | .type => 0 | .ctor => 1 | .ind => 2 | .lift => 3
+    unless tag r.kind == tag s.kind do throw <| IO.userError s!"quotient {a.name}"
+  | .recInfo r, .recInfo s => unless r == s do throw <| IO.userError s!"recursor {a.name}"
+  | .ctorInfo r, .ctorInfo s => unless r == s do throw <| IO.userError s!"constructor {a.name}"
+  | _, _ => pure ()
+
+def collect (env : Environment) (start : Name) (out : IO.FS.Handle) (prev : Decls) : IO Decls := do
+  let mut todo := #[start]
+  let mut decls := prev
+  let mut i := 0
+  while i < todo.size do
+    let n := todo[i]!
+    i := i + 1
+    if decls.contains n then continue
+    let some ci := env.toKernelEnv.find? n | throw <| IO.userError s!"missing {n}"
+    if ci.isUnsafe || ci.isPartial || n == `sorryAx then throw <| IO.userError s!"rejected {n}"
+    if ci.isAxiom && ![`propext, `Classical.choice, `Quot.sound].contains n then
+      throw <| IO.userError s!"unexpected axiom {n}"
+    let some idx := env.getModuleIdxFor? n | throw <| IO.userError s!"no module {n}"
+    let m := env.header.modules[idx.toNat]!.module
+    let t := ci.type.getUsedConstantsAsSet
+    let v := (ci.value? true).map Expr.getUsedConstantsAsSet |>.getD {}
+    let mut extra : NameSet := {}
+    match ci with
+    | .inductInfo d => extra := .ofList (d.all ++ d.ctors)
+    | .ctorInfo d => extra := extra.insert d.induct
+    | .recInfo d =>
+      extra := .ofList d.all
+      for r in d.rules do extra := extra.insert r.ctor ++ r.rhs.getUsedConstantsAsSet
+    | _ => pure ()
+    decls := decls.insert n ci
+    for dep in t ++ v ++ extra do
+      if !decls.contains dep then todo := todo.push dep
+    let deps (s : NameSet) := String.intercalate " " (s.toList.map toString)
+    out.putStrLn s!"{start}\t{m}\t{kind ci}\t{n}\t{deps t}\t{deps v}\t{deps extra}"
+  return decls
+
+def census (env : Environment) (decls : Decls) : IO Unit := do
+  let modules ← IO.FS.Handle.mk "modules.tsv" .write
+  let excluded ← IO.FS.Handle.mk "excluded.tsv" .write
+  let records ← IO.FS.Handle.mk "records.tsv" .write
+  let mut matched : NameSet := {}
+  let mut duplicates := 0
+  let mut omitted := 0
+  for imp in env.header.modules, data in env.header.moduleData do
+    let m := imp.module
+    let path ← findOLean m
+    let mut skipped := 0
+    let mut axioms := 0
+    for ci in data.constants do
+      if ci.isUnsafe || ci.isPartial then
+        skipped := skipped + 1
+        omitted := omitted + 1
+        excluded.putStrLn s!"{m}\t{if ci.isUnsafe then "unsafe" else "partial"}\t{ci.name}"
+      if ci.isAxiom then axioms := axioms + 1
+      if let some chosen := decls[ci.name]? then
+        checkSame chosen ci
+        records.putStrLn s!"{ci.name}\t{m}"
+        if matched.contains ci.name then duplicates := duplicates + 1
+        matched := matched.insert ci.name
+    modules.putStrLn s!"{m}\t{path}\t{data.constants.size}\t{skipped}\t{axioms}"
+  unless matched.size == decls.size do throw <| IO.userError "incomplete module inventory"
+  IO.println s!"imports={env.header.modules.size} duplicate_records={duplicates} imported_unsafe_or_partial={omitted}"
+
+def compareAll (checked : Environment) (decls : Decls) : IO Nat := do
+  let mut values := 0
+  for (n, ci) in decls do
+    let some result := checked.toKernelEnv.find? n | throw <| IO.userError s!"omitted {n}"
+    checkSame ci result
+    if ci.hasValue true then values := values + 1
+  return values
+
+def replay (decls : Decls) : IO Unit := do
+  let base ← mkEmptyEnvironment 0
+  -- 内核用一条 quotDecl 同时产生四个名字。先从空环境重建 Eq 与 Quot。
+  let mut seed : Decls := {}
+  for n in [`Eq, `Eq.refl, `Quot] do
+    let some ci := decls[n]? | throw <| IO.userError s!"missing primitive {n}"
+    seed := seed.insert n ci
+  let prim ← base.replay seed
+  let mut pending := decls
+  for (n, _) in decls do
+    if (prim.toKernelEnv.find? n).isSome then pending := pending.erase n
+  IO.println s!"empty_imports={base.header.modules.size} seed_generated_in_closure={decls.size - pending.size} remaining={pending.size}"
+  (← IO.getStdout).flush
+  let checked ← prim.replay pending
+  let values ← compareAll checked decls
+  IO.println s!"closure kernel replay complete: types={decls.size} values={values} unsafe_or_partial=0"
+
+end IBMSClosure
+open IBMSClosure
+
+def main : IO Unit := do
+  initSearchPath (← findSysroot)
+  let imports := (roots.map Prod.fst).eraseDups.toArray.map fun m => ({module := m} : Import)
+  let env ← importModules imports {} (level := .private)
+  let graph ← IO.FS.Handle.mk "graph.tsv" .write
+  let mut decls : Decls := {}
+  for (m, n) in roots do
+    let some idx := env.getModuleIdx? m | throw <| IO.userError s!"missing module {m}"
+    let some ci := env.toKernelEnv.find? n | throw <| IO.userError s!"missing root {n}"
+    unless ci.name == n && env.getModuleIdxFor? n == some idx && ci.isTheorem do
+      throw <| IO.userError s!"expected theorem {n} from {m}"
+    let before := decls.size
+    decls ← collect env n graph decls
+    IO.println s!"root={n} module={m} additional={decls.size - before}"
+  graph.flush
+  let ax := decls.toList.filterMap fun (n, ci) => if ci.isAxiom then some n else none
+  IO.println s!"closure={decls.size} axioms={ax}"
+  census env decls
+  replay decls

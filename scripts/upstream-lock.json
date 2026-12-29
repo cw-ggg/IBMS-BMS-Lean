@@ -1,0 +1,1996 @@
+{
+  "lean": "4.33.1",
+  "snapshots": {
+    "ptopin": {
+      "github": "Phyrion1343/WO-PTO-Lean",
+      "rev": "b4dc2463930f30eea58652e6055ad94e9380e1be"
+    },
+    "tb1": {
+      "github": "Phyrion1343/TBMS-1Y-Lean",
+      "rev": "be6ab829f27091d9d98b2e09d3d5532cc7a159e2"
+    }
+  },
+  "replaySHA256": "3e25dbf841f725b98ba5d42e8d22b90940497529589fcfd39e608713c68ae8d4",
+  "manifestSHA256": "f878d581cabf34cf2c9dff240d291073e173a5a07b091de6347b73ef3a10ec48",
+  "externalRevisions": {
+    "lean-constructible-universe": "7f5a7d03d63d9769172f17350bbe8303996e5b53",
+    "YesMetaZFC": "bae7e3d741f24a56d80da9b99c1345562cd10c2d",
+    "mathlib": "eba3d887fc52c98627f4b81507c0efc3096e91b9",
+    "plausible": "b1c4a69a7e247ab7df20460212001673d74f08c0",
+    "LeanSearchClient": "0498c7c070c143a3bf7379f4d99a2c63bb9d9715",
+    "importGraph": "18a90119a5d316358fde6c86e0ca24e59212e32c",
+    "proofwidgets": "b1436dc749e722c9920036b52cdc43b3451d0b69",
+    "aesop": "57d3325be72a842920813bcb40f96a6f7393c185",
+    "Qq": "ee41917ae11d38479fb8fb24745f7ca4bf0a784d",
+    "batteries": "2c810760f0a0c4536b397dbe30ca9b2f2f467366",
+    "Cli": "da07ca808b6718cb2aed14dba154e5a08b8f8ecf"
+  },
+  "rootOptions": {
+    "ptopin": [],
+    "tb1/formalization/Normalization": [
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean": [],
+    "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared": []
+  },
+  "roots": [
+    "ZeroY.Dynamics.Prefix",
+    "ZeroY.Expansion.Conjugacy",
+    "ZeroY.Forest.Stack",
+    "ZeroY.Structural.ExpansionParents",
+    "ZeroYNormalization.Rank"
+  ],
+  "proofExternal": [
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Finset.Sort"
+  ],
+  "modules": {
+    "BMAbsorb": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMAbsorb.lean",
+      "sha256": "2eeecfca2114f46a33f0c7a31666e67fd8cf084dbc1ca195d709dd1a3253826a",
+      "imports": [
+        "Init",
+        "BMSlotOps"
+      ]
+    },
+    "BMAcc": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMAcc.lean",
+      "sha256": "fc5f88ea90fbbf3ab2f8580868cba850f43ec191b906dfcdfd15d305116b543e",
+      "imports": [
+        "Init",
+        "BMOrder",
+        "FiniteDemandHostAmbient",
+        "Mathlib.SetTheory.Ordinal.Rank"
+      ]
+    },
+    "BMAction": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMAction.lean",
+      "sha256": "d22b7daac749630b011029a48fe1a6d5ffffc4407dad5ee8ee8416489e6528f8",
+      "imports": [
+        "Init",
+        "BMBranches"
+      ]
+    },
+    "BMActive": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMActive.lean",
+      "sha256": "a4241d6dada08a76429e91440b4f9e6399952ae336d978a14db74a5ff1e070ad",
+      "imports": [
+        "Init",
+        "BMOffer"
+      ]
+    },
+    "BMAdvance": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMAdvance.lean",
+      "sha256": "79041abb06094c00261943dfcc112f8f238d01864f52c0c85d491f59d75a2617",
+      "imports": [
+        "Init",
+        "BMWidth"
+      ]
+    },
+    "BMAlign": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMAlign.lean",
+      "sha256": "ab733e6f25133ae856c9ee4873c08c10280ef9d30cc1a08e9ad2ddf0c9b94fac",
+      "imports": [
+        "Init",
+        "BMContext"
+      ]
+    },
+    "BMAlignedPump": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMAlignedPump.lean",
+      "sha256": "42c2a98ae03209794f3aea33ed4e0b63580b0ba93b641382761ab99a13799cb3",
+      "imports": [
+        "Init",
+        "BMSlideTurn"
+      ]
+    },
+    "BMBitCount": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMBitCount.lean",
+      "sha256": "af4bc0893f8d5574c08d1da9a435ab00e16e8cb9d5962c09fbb617512586da93",
+      "imports": [
+        "Init",
+        "BMNoCollision"
+      ]
+    },
+    "BMBody": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMBody.lean",
+      "sha256": "5fded529c149fa31735b68e58607693455b72a16e7e537a39cc62c2977038e68",
+      "imports": [
+        "Init",
+        "BMProjected"
+      ]
+    },
+    "BMBook": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMBook.lean",
+      "sha256": "736ca2a3997135c1da1b9a67b698d14366e052131290316de9c54a92ae185a9d",
+      "imports": [
+        "Init",
+        "BMForce"
+      ]
+    },
+    "BMBranches": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMBranches.lean",
+      "sha256": "78a85005ad7776b541a178dc785db002386520342b5f69d7ea8c551775622e4a",
+      "imports": [
+        "Init",
+        "BMExternalFacts"
+      ]
+    },
+    "BMBridge": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMBridge.lean",
+      "sha256": "b7b058b7432a9e5a97411ee4bc25aee3cff147ca629097fca609fb1462c49975",
+      "imports": [
+        "Init",
+        "BMWitness"
+      ]
+    },
+    "BMCapInside": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCapInside.lean",
+      "sha256": "246a0f4976c599eacb6699d57d9a4a6285572572a7baa2127d25f85336ea3a5a",
+      "imports": [
+        "Init",
+        "BMBridge"
+      ]
+    },
+    "BMCapOutside": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCapOutside.lean",
+      "sha256": "f3aedec307a10b4e17130adca95c9d104dbd1f05c8cef8eb8bdbb826a0a92ca2",
+      "imports": [
+        "Init",
+        "BMCapInside"
+      ]
+    },
+    "BMCarry": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCarry.lean",
+      "sha256": "17e485b3fec932861e57e285efa81b59d09b8967656fd2eb9621271d9d3ec758",
+      "imports": [
+        "Init",
+        "BMKeepPair"
+      ]
+    },
+    "BMCeiling": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCeiling.lean",
+      "sha256": "bcf0114d348f5c790f262b05fd4c8583b651d348db1c5dc68e9ae87de10d3859",
+      "imports": [
+        "Init",
+        "BMCommon"
+      ]
+    },
+    "BMClone": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMClone.lean",
+      "sha256": "b38c718363f5265c3d9ca30f01b483fd8cebc53e5d03185f8838ed3c7f85201d",
+      "imports": [
+        "Init",
+        "BMRejoin"
+      ]
+    },
+    "BMCloneHigh": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCloneHigh.lean",
+      "sha256": "251b5b21f7d4b938211bcbaac2ba209e9b27e10209480978dbee45854797ecb1",
+      "imports": [
+        "Init",
+        "BMClone"
+      ]
+    },
+    "BMCloneTurn": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCloneTurn.lean",
+      "sha256": "7444975951403926bda657deb760fc3d3be15222b77f56a3d829388023143f79",
+      "imports": [
+        "Init",
+        "BMCloneHigh"
+      ]
+    },
+    "BMCode": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCode.lean",
+      "sha256": "1fdc05e6aaa74a8e41dccc0c25688da8a9ae0936dd017d96b78a1287708755d4",
+      "imports": [
+        "Init",
+        "BMLex"
+      ]
+    },
+    "BMColorStep": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMColorStep.lean",
+      "sha256": "f4575a23ddc1bdcbbeefcc00b99eeed06b69bec4694d2ef824d68fb972987fc1",
+      "imports": [
+        "Init",
+        "BMLabels"
+      ]
+    },
+    "BMColors": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMColors.lean",
+      "sha256": "5374d984da0d691271593c89da2af05e1c1acecc7e80f0e650a25230e72c2dd3",
+      "imports": [
+        "Init",
+        "BMColorStep"
+      ]
+    },
+    "BMCombine": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCombine.lean",
+      "sha256": "445f5f0ad27aaf61a7490c22cef99421bed38c94612560f9dccb52e9366bafc4",
+      "imports": [
+        "Init",
+        "BMJoin"
+      ]
+    },
+    "BMCommon": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCommon.lean",
+      "sha256": "783b3ae567a2c866546eba0939b82961536c72203f2266ee0a45bd083e714504",
+      "imports": [
+        "Init",
+        "BMPrepare"
+      ]
+    },
+    "BMCompare": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCompare.lean",
+      "sha256": "d11b4fa6e3ffd9ad402c7c0e5eb2ba264b84113c8d1d8a9fccd57f2c79668207",
+      "imports": [
+        "Init",
+        "BMLex"
+      ]
+    },
+    "BMContext": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMContext.lean",
+      "sha256": "3a2759ee3b5879b48dfe2aa81ec12a23743f411ae752c96c8ccf3ae0250e082c",
+      "imports": [
+        "Init",
+        "BMGuard"
+      ]
+    },
+    "BMConvert": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMConvert.lean",
+      "sha256": "e25f08059e946a5f13814f94b502f2f6fe9fb85bc006b90134cec69e951c6820",
+      "imports": [
+        "Init",
+        "BMInput"
+      ]
+    },
+    "BMCopy": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCopy.lean",
+      "sha256": "e7bd6da673e012520f038c863fa6bdf642b3f83a1e2fba179dbe0426fdb1b6f9",
+      "imports": [
+        "Init",
+        "BMPath"
+      ]
+    },
+    "BMCover": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCover.lean",
+      "sha256": "d5c971015997cf0dece9db5bdc800fe394714a224890b5e198b3b9dcd0fa1ee8",
+      "imports": [
+        "Init",
+        "BMEmbed"
+      ]
+    },
+    "BMCross": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCross.lean",
+      "sha256": "111212983995858b4f96738eeeba42f66b46f3377862817f9ff57fea86aa2acd",
+      "imports": [
+        "Init",
+        "BMMirror"
+      ]
+    },
+    "BMCycle": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCycle.lean",
+      "sha256": "b1c81b101b94c28f62b7684b5f38a5a6401920d6cc5d34804e1d58d04a787861",
+      "imports": [
+        "Init",
+        "BMReserve"
+      ]
+    },
+    "BMCycleOuter": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCycleOuter.lean",
+      "sha256": "d46a9b1b6b837399617a2d9ec5e84187b592215cd6be1cff140ca751863e2c80",
+      "imports": [
+        "Init",
+        "BMCycleSlide"
+      ]
+    },
+    "BMCycleRank": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCycleRank.lean",
+      "sha256": "dba2c583b442d970e9e858df799133ed8809f9fe8d3af823fe437fa04fd70302",
+      "imports": [
+        "Init",
+        "BMCycleOuter"
+      ]
+    },
+    "BMCycleSlide": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMCycleSlide.lean",
+      "sha256": "6aa3ce85ea00a40ad017b42feba0a6cf7c1c6f81f040c38c1561a424b4cffd47",
+      "imports": [
+        "Init",
+        "BMStageCycle"
+      ]
+    },
+    "BMDeck": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMDeck.lean",
+      "sha256": "02b1bc0f72f645536856bf25733e4ee3a45af554c3efe40f413db4b629178cb1",
+      "imports": [
+        "Init",
+        "BMSeam"
+      ]
+    },
+    "BMDelete": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMDelete.lean",
+      "sha256": "ecce878bf9193d03f1547c918b3c8b65c5b5bed584554dc5e203131014e25e5a",
+      "imports": [
+        "Init",
+        "BMPivot"
+      ]
+    },
+    "BMDescent": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMDescent.lean",
+      "sha256": "e89f2e3483926fadbf4404b1022dbafe052366af30d9413383bd6566beb48a49",
+      "imports": [
+        "Init",
+        "BMCode"
+      ]
+    },
+    "BMDouble": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMDouble.lean",
+      "sha256": "e71f68c6b7061bc25fefc4588833a682cbae292e59837412dc8575dfcc1c2848",
+      "imports": [
+        "Init",
+        "BMCloneTurn"
+      ]
+    },
+    "BMEdit": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMEdit.lean",
+      "sha256": "e4fe3458f46244a15a04109bdd652e0500be363039bf0488b2cc4f40b44ee386",
+      "imports": [
+        "Init",
+        "BMQFit"
+      ]
+    },
+    "BMEdited": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMEdited.lean",
+      "sha256": "ad0808efe2acdeec8ed82290fff070007451fd68e619bf9ffbacfcbede5bd4d0",
+      "imports": [
+        "Init",
+        "BMAction"
+      ]
+    },
+    "BMEmbed": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMEmbed.lean",
+      "sha256": "3542264a26b6caacaec8d7a05d49a518ead2b7f5cc9c9fb6a0a484dfbb91153f",
+      "imports": [
+        "Init",
+        "BMCopy"
+      ]
+    },
+    "BMEnd": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMEnd.lean",
+      "sha256": "2fbc24df56e6c0932af8333fbae25c53545373110e72dbb6b622e5a558ea6d50",
+      "imports": [
+        "Init",
+        "BMUpdate"
+      ]
+    },
+    "BMErase": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMErase.lean",
+      "sha256": "f715c0c3009d408be7e20dd4a5ecf7ee3cf467ead138fa2d4abe56cf77dee7b5",
+      "imports": [
+        "Init",
+        "BMProtected"
+      ]
+    },
+    "BMExternal": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMExternal.lean",
+      "sha256": "35af06ed762e0ed4433c64da52813ceb7f4a6f6d9955c226bc8f5dfdc51505a0",
+      "imports": [
+        "Init",
+        "BMProjection"
+      ]
+    },
+    "BMExternalFacts": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMExternalFacts.lean",
+      "sha256": "090e491cd1e8d5b1b0cc46acf7b674ef01321724219797773eaaef9560476dcd",
+      "imports": [
+        "Init",
+        "BMExternal"
+      ]
+    },
+    "BMFindSource": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMFindSource.lean",
+      "sha256": "e99065b6e9f3085663836c69ed9593c3baf557bcd0537ed6e567932e56210aa4",
+      "imports": [
+        "Init",
+        "BMTrace"
+      ]
+    },
+    "BMFirstCopy": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMFirstCopy.lean",
+      "sha256": "3c8ff08b668b5690acbaf27b8989c3ba7e91125ad79be08808d25838c59a2426",
+      "imports": [
+        "Init",
+        "BMNewCap"
+      ]
+    },
+    "BMFixedPair": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMFixedPair.lean",
+      "sha256": "f4abee2c94120bbbe1bf8f3e832543dc1ec5df985b567f7b18f2270ed4f89bc4",
+      "imports": [
+        "Init",
+        "BMGarden"
+      ]
+    },
+    "BMForce": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMForce.lean",
+      "sha256": "342bfbf69c098ecc760132840667872efb7696ca1606209956397816b62aa351",
+      "imports": [
+        "Init",
+        "BMScreen"
+      ]
+    },
+    "BMForest": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMForest.lean",
+      "sha256": "ed448fac21f38fc46cfe0542b1e74c10d7c36fe0a9fa5e50ebb194a48a45e022",
+      "imports": [
+        "Init",
+        "BMSeparateRank"
+      ]
+    },
+    "BMGap": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMGap.lean",
+      "sha256": "d2c80608db44c52a3c9eb48d82cccb5665493b97d469dde292dda99aa26de1a2",
+      "imports": [
+        "Init",
+        "BMGenuine",
+        "BMDescent"
+      ]
+    },
+    "BMGarden": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMGarden.lean",
+      "sha256": "d91fd8cef97a2c7a92f59e49f6267e581d50dcfe25bffc4e75dc2352aa8761da",
+      "imports": [
+        "Init",
+        "BMEnd"
+      ]
+    },
+    "BMGenuine": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMGenuine.lean",
+      "sha256": "4eaa89e68514bbe1e544ee0be690913a0db0dcf41649bbd4b1e064dc1b482161",
+      "imports": [
+        "Init",
+        "BMCross"
+      ]
+    },
+    "BMGreedy": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMGreedy.lean",
+      "sha256": "6da1841fff0c2d3622ac4211deabc9b9c29963faa83301b33e254f637b1ff889",
+      "imports": [
+        "Init",
+        "BMDescent",
+        "BMNumeric"
+      ]
+    },
+    "BMGuard": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMGuard.lean",
+      "sha256": "eb96493835e5ace9aa66bbc441a128ac1fa9ca6f89124206f213516d496928f9",
+      "imports": [
+        "Init",
+        "BMPaths"
+      ]
+    },
+    "BMHat": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHat.lean",
+      "sha256": "c6d6273d3adc3522617f971e1b63dbea776cc4d5dc6a8f05107567d6c352d4f8",
+      "imports": [
+        "Init",
+        "BMRepair"
+      ]
+    },
+    "BMHatCover": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHatCover.lean",
+      "sha256": "5885cd8426e489e55a9cd1e26fa8097469188a88d429680917c7ed1a23d6d8d9",
+      "imports": [
+        "Init",
+        "BMOfferDelay"
+      ]
+    },
+    "BMHatTurn": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHatTurn.lean",
+      "sha256": "b9caab5cac0571afbd87d5814de9dd456a9e7b785bbbc80174ded2b68fabff6f",
+      "imports": [
+        "Init",
+        "BMHatCover"
+      ]
+    },
+    "BMHead": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHead.lean",
+      "sha256": "b4e7b665d54ee51f75a9a14788762ba10fa86b7a4ace447d075b2734c1472a5f",
+      "imports": [
+        "Init",
+        "BMHatTurn"
+      ]
+    },
+    "BMHeadHat": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHeadHat.lean",
+      "sha256": "b22bb24ca780609f9b12e9c21f8c22541a22a3f0d1ff04868c5c7badae0eda4f",
+      "imports": [
+        "Init",
+        "BMHeadSupply"
+      ]
+    },
+    "BMHeadLast": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHeadLast.lean",
+      "sha256": "939b1f95d043c4bd514fa2044312a43b8e3108ccf13002e1e392d30ab7005872",
+      "imports": [
+        "Init",
+        "BMHeadHat"
+      ]
+    },
+    "BMHeadOuter": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHeadOuter.lean",
+      "sha256": "734d2d2feffd9499acaad8d5a5cb0c5d216b7abd5597ff181ee109f1d98b123a",
+      "imports": [
+        "Init",
+        "BMHeadSlide"
+      ]
+    },
+    "BMHeadRank": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHeadRank.lean",
+      "sha256": "110d20fb2b64d88dabf55c8cce1c9120f712342330e14d975ed262118573e46d",
+      "imports": [
+        "Init",
+        "BMHeadOuter"
+      ]
+    },
+    "BMHeadSlide": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHeadSlide.lean",
+      "sha256": "9ec9261d6ce4e1621c55bb08f34e1ff7c28d25d370b582a952397e18fee42329",
+      "imports": [
+        "Init",
+        "BMHeadLast"
+      ]
+    },
+    "BMHeadSupply": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMHeadSupply.lean",
+      "sha256": "6d6c298f72df5747ecb221335fdf518def505f162fd69d13518865f8142b1fbf",
+      "imports": [
+        "Init",
+        "BMHead"
+      ]
+    },
+    "BMImage": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMImage.lean",
+      "sha256": "d465249ecfe0858c5de84735596c37cc317cb1d90431bc53b7ed266d0d0791bb",
+      "imports": [
+        "Init",
+        "BMWeaken"
+      ]
+    },
+    "BMImageLift": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMImageLift.lean",
+      "sha256": "61323065fdb5d0a49c587041720d30e3527f31bd1ede582971361d4bcdc7d48f",
+      "imports": [
+        "Init",
+        "BMImage"
+      ]
+    },
+    "BMInner": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMInner.lean",
+      "sha256": "b72f0aa7beef8ebf5f4f9eae1737d4d04ca6d75d79f7f1e298bb840cd8b13d58",
+      "imports": [
+        "Init",
+        "BMSplice"
+      ]
+    },
+    "BMInnerCut": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMInnerCut.lean",
+      "sha256": "b02a81d16c685084ecfe5b98b44a91e45b809add8d66d00719d95cfe8661b16a",
+      "imports": [
+        "Init",
+        "BMDouble"
+      ]
+    },
+    "BMInput": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMInput.lean",
+      "sha256": "e264a12c41aba9105938f3c280f9a86ab6592a23a680b3c9522125b01572b654",
+      "imports": [
+        "Init",
+        "BMNormalize"
+      ]
+    },
+    "BMInsert": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMInsert.lean",
+      "sha256": "afd799fdd01097c4b9f6bee297a7d15a92c5d4ac152a81f658608e9aff7e3c1d",
+      "imports": [
+        "Init",
+        "BMMove"
+      ]
+    },
+    "BMInside": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMInside.lean",
+      "sha256": "276f8e13644b2199a8b68649f54d127d69a0daa5268ffc2489a2271d1958fb0f",
+      "imports": [
+        "Init",
+        "BMDeck"
+      ]
+    },
+    "BMIntrinsic": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMIntrinsic.lean",
+      "sha256": "6dcaa3396346b477807696f8e135f4e76f217058c28cf0a418f35944ed06ea99",
+      "imports": [
+        "Init",
+        "BMObstruct",
+        "BMLocate"
+      ]
+    },
+    "BMJoin": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMJoin.lean",
+      "sha256": "092fd4c61bd323f2c37fdbeedbc1e7283d0cda5b42478b3e9143b2caa696ec0f",
+      "imports": [
+        "Init",
+        "BMRebase"
+      ]
+    },
+    "BMKeepPair": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMKeepPair.lean",
+      "sha256": "885b5b137ddf368e388ad8862cfd6f79b84c6bdb93104011ab21e73ccf35789f",
+      "imports": [
+        "Init",
+        "BMRisingCovered"
+      ]
+    },
+    "BMLabels": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMLabels.lean",
+      "sha256": "15d35ade4f9aac387d511bd2c8dd94d3eb974cb1204a1f965351b09825261c96",
+      "imports": [
+        "Init",
+        "BMCarry"
+      ]
+    },
+    "BMLevels": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMLevels.lean",
+      "sha256": "b918a74fc4eaaeac4623b44b911b25f2417c48d038e54f9aa76e01ccc54a47e6",
+      "imports": [
+        "Init",
+        "BMCopy"
+      ]
+    },
+    "BMLex": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMLex.lean",
+      "sha256": "2f5986c47bfdccb368e3d9a3625aa2657614d9296e171cab8449850fbacd63ed",
+      "imports": [
+        "Init",
+        "BMCopy"
+      ]
+    },
+    "BMLocate": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMLocate.lean",
+      "sha256": "0dbbe2d547e5c210c729a47b21b78f7a0ef0bae291d58ba7aee3a0dbdd8caa5a",
+      "imports": [
+        "Init",
+        "BMGreedy"
+      ]
+    },
+    "BMLoop": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMLoop.lean",
+      "sha256": "9f3a942c4739e7995819ab19d936d7a69b7b6ad8a373423eca7561ffdb4cfc9f",
+      "imports": [
+        "Init",
+        "BMReady"
+      ]
+    },
+    "BMMask": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMMask.lean",
+      "sha256": "2e2f41293d15888c5de1f09a705b57297549c625f3327c0827b31f9dfad82cf2",
+      "imports": [
+        "Init",
+        "BMPad"
+      ]
+    },
+    "BMMaskTerm": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMMaskTerm.lean",
+      "sha256": "3ab99f9b882117fb53f634bac324ad81694dfdf87fa2ee46396d358d471dff6f",
+      "imports": [
+        "Init",
+        "BMMask"
+      ]
+    },
+    "BMMirror": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMMirror.lean",
+      "sha256": "40a842e549e3e78709c693bbf38bbf83d11a9663d7ee14b15f71fb2e6a814d2c",
+      "imports": [
+        "Init",
+        "BMPull"
+      ]
+    },
+    "BMMix": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMMix.lean",
+      "sha256": "84f74e786a46288e6f8077dde89c01b59e091be367642da4b68420756407a0eb",
+      "imports": [
+        "Init",
+        "BMSlide"
+      ]
+    },
+    "BMMove": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMMove.lean",
+      "sha256": "dc4dbdcd42354745a767e9c9303e9c1f59634c42691dec42267946c480f080f9",
+      "imports": [
+        "Init",
+        "BMTransport"
+      ]
+    },
+    "BMNewCap": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMNewCap.lean",
+      "sha256": "5ab52c1e2fddee2da2cd0a72bd7bba0eb36e900fa4540f8b373b9677e3b85f0c",
+      "imports": [
+        "Init",
+        "BMFindSource"
+      ]
+    },
+    "BMNoCollision": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMNoCollision.lean",
+      "sha256": "7608c2ebd51a3a123b167a9049809d697be8f10e51f338d991902f5072952521",
+      "imports": [
+        "Init",
+        "BMColors"
+      ]
+    },
+    "BMNormalize": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMNormalize.lean",
+      "sha256": "c9eddd4035639b3540e8eaa5bb305ceb151df3349bb935a558be52433647b906",
+      "imports": [
+        "Init",
+        "BMLoop"
+      ]
+    },
+    "BMNumeric": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMNumeric.lean",
+      "sha256": "cbae2f246a2626f4a0fd929082bf6d8de375ca8b656a2171eda2feaa8398e0f3",
+      "imports": [
+        "Init",
+        "BMLevels"
+      ]
+    },
+    "BMObstruct": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMObstruct.lean",
+      "sha256": "7af75988234cf8264e9982a25e0d111947f7f4cc8d26c5f2191e29559d7d85a4",
+      "imports": [
+        "Init",
+        "BMGap"
+      ]
+    },
+    "BMOffer": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMOffer.lean",
+      "sha256": "363347dddd6d552e7d287aa25b296a29a7fcd581f7456e5aa746f8cae371a715",
+      "imports": [
+        "Init",
+        "BMMaskTerm"
+      ]
+    },
+    "BMOfferDelay": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMOfferDelay.lean",
+      "sha256": "336b598dad19ae920971393a25bc183dab2171a8dd011c02a3527d221cdb6db7",
+      "imports": [
+        "Init",
+        "BMHat"
+      ]
+    },
+    "BMOrbit": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMOrbit.lean",
+      "sha256": "ed19b2fdf6d8ba191920319eaba80ef5778ef892ec9e8d4da7028966826eb9a8",
+      "imports": [
+        "Init",
+        "BMCeiling"
+      ]
+    },
+    "BMOrder": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMOrder.lean",
+      "sha256": "53bcdb0fd59f8975622f19e1135c8fa82c8394a6f830ede99f1fe6d625285dc1",
+      "imports": [
+        "Init",
+        "BMTurn"
+      ]
+    },
+    "BMOrigin": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMOrigin.lean",
+      "sha256": "b4d2045fe6de2b3a8009979dcad3a6ecbb5a4013a041beed271d1ccc17734094",
+      "imports": [
+        "Init",
+        "BMTailPair"
+      ]
+    },
+    "BMPad": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPad.lean",
+      "sha256": "9dc377b891b9099f510249371c1c567075d08ae5d05e75074f524c6079e81518",
+      "imports": [
+        "Init",
+        "BMEdited"
+      ]
+    },
+    "BMPath": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPath.lean",
+      "sha256": "31dbc0af1326932904c7f6b049066be910cddc0a1e127edc7c96d6ab2e11ff97",
+      "imports": [
+        "Init",
+        "BMOrder"
+      ]
+    },
+    "BMPaths": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPaths.lean",
+      "sha256": "5a46e18f46a0d07cccbe2bfb485006a1a8372f8ab2e827a17bf475ac6b60f8ab",
+      "imports": [
+        "Init",
+        "BMTwoSlots"
+      ]
+    },
+    "BMPeriod": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPeriod.lean",
+      "sha256": "5304fb9d524ac948732a802afffdf9e75f0329efce03356c959d9e53a9f0db26",
+      "imports": [
+        "Init",
+        "BMCompare"
+      ]
+    },
+    "BMPivot": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPivot.lean",
+      "sha256": "565c826b00ce76131913b4900717a87d6df078099e692e8d97b8709d35621d1f",
+      "imports": [
+        "Init",
+        "BMStitch"
+      ]
+    },
+    "BMPoint": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPoint.lean",
+      "sha256": "19e12e44e6f505588ef000a9a3d86c479c7ff5bae10327ceca1d857e69af73d6",
+      "imports": [
+        "Init",
+        "BMProjectPath"
+      ]
+    },
+    "BMPrepCount": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPrepCount.lean",
+      "sha256": "ca5840f08dd8899d339cd99f38d2b6d1b148d869c958d8bafb1bc819c0997da9",
+      "imports": [
+        "Init",
+        "BMPrepPass"
+      ]
+    },
+    "BMPrepPass": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPrepPass.lean",
+      "sha256": "d2921d018594320d977ea2d82569f4b875938dc90a135a7c4fe911067d6b3adc",
+      "imports": [
+        "Init",
+        "BMShelter"
+      ]
+    },
+    "BMPrepare": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPrepare.lean",
+      "sha256": "25c7b4651a00efa3889700541e4a99decd3ed97b2099a3b65867fe591bad55ec",
+      "imports": [
+        "Init",
+        "BMPrepCount"
+      ]
+    },
+    "BMProject": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMProject.lean",
+      "sha256": "12ecb5df428fb66c33d352f5c7ff8af155d04b494f9afe4e1d90950cdc6cdf55",
+      "imports": [
+        "Init",
+        "BMInside"
+      ]
+    },
+    "BMProjectFall": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMProjectFall.lean",
+      "sha256": "eadf931c113724773f0fc77dc19c2283e6e354c067d683ab297359ef136b8d1a",
+      "imports": [
+        "Init",
+        "BMPoint"
+      ]
+    },
+    "BMProjectPath": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMProjectPath.lean",
+      "sha256": "0de1da6eaaa42610e2ea205752c5892be880db259149feb49d3fbc51f73e22cb",
+      "imports": [
+        "Init",
+        "BMProject"
+      ]
+    },
+    "BMProjected": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMProjected.lean",
+      "sha256": "cd1c44382b2bd1c3ae8dd468e19172757113c99f099f359ea9c190c554295edb",
+      "imports": [
+        "Init",
+        "BMProjectFall"
+      ]
+    },
+    "BMProjection": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMProjection.lean",
+      "sha256": "d68f38fafa250048924a5f94351bfd68c5dc1ed0c9c88590a4e22b799e825e6d",
+      "imports": [
+        "Init",
+        "BMImageLift"
+      ]
+    },
+    "BMProtected": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMProtected.lean",
+      "sha256": "fd7c5bc43d2b608a86bfe3dbe05724ab7533aa06c67564a41eb4feb3eae6207a",
+      "imports": [
+        "Init",
+        "BMShieldRank"
+      ]
+    },
+    "BMPull": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPull.lean",
+      "sha256": "7f271e8b86187d79058a5c55a5e1f219e2d7fe2d69f47f9b2426e8fc0acbc3a1",
+      "imports": [
+        "Init",
+        "BMTransfer"
+      ]
+    },
+    "BMPulse": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMPulse.lean",
+      "sha256": "fb7df7279d35733a7beae036644fe855ed94b9ff93e3d4463543de589197cfe6",
+      "imports": [
+        "Init",
+        "BMSibling"
+      ]
+    },
+    "BMQFit": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMQFit.lean",
+      "sha256": "1124d8bcbcdefd78dbf1f48c94f1aa15a23262b8c6159708115a0fc3e5eaf15f",
+      "imports": [
+        "Init",
+        "BMSlotBook"
+      ]
+    },
+    "BMQuotient": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMQuotient.lean",
+      "sha256": "9de2ed56b4ecb9acec7bd4ab0227fc64c0d5cdf1798b6db0641d1c1637b23120",
+      "imports": [
+        "Init",
+        "BMBody"
+      ]
+    },
+    "BMRaise": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRaise.lean",
+      "sha256": "3958889f01ae6d18a07bcad93411257e6f784cd9b72e104b51a61d9de36d96c5",
+      "imports": [
+        "Init",
+        "BMStage"
+      ]
+    },
+    "BMRaised": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRaised.lean",
+      "sha256": "7e61df4451348071f99dce0679dfe5050dd2916e93a2b96b9a6a2fa56ac53263",
+      "imports": [
+        "Init",
+        "BMRaise"
+      ]
+    },
+    "BMReady": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMReady.lean",
+      "sha256": "90604a119b0d3318b1ee71fd42955432e2613571dc4aacc7683a909be6475ca8",
+      "imports": [
+        "Init",
+        "BMAdvance"
+      ]
+    },
+    "BMRebase": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRebase.lean",
+      "sha256": "90c05f33df75ecdfd42d4f4c00c3557b91a40f62b8c3413b1ff41c2ad14ca65a",
+      "imports": [
+        "Init",
+        "BMAlign"
+      ]
+    },
+    "BMRegion": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRegion.lean",
+      "sha256": "c535deffb063ef735813d55c644ed970e76333dcc4e6e4ce8becef83bc253bdf",
+      "imports": [
+        "Init",
+        "BMForest"
+      ]
+    },
+    "BMRejoin": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRejoin.lean",
+      "sha256": "95b9ac3161e0a5f999c66acb42fb07bb6ce2c0c1d776455ded540f5469304772",
+      "imports": [
+        "Init",
+        "BMPulse"
+      ]
+    },
+    "BMRepair": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRepair.lean",
+      "sha256": "fc045491091bc8c7bec11ad369dd8b6d9e08367c4d6d0baa542395838d99a5d2",
+      "imports": [
+        "Init",
+        "BMSeamSlide"
+      ]
+    },
+    "BMRepeat": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRepeat.lean",
+      "sha256": "73dc1a9def00d3e27ce34818ee2dcf3fda289bae5a750df3e4ba87b10e316fb4",
+      "imports": [
+        "Init",
+        "BMInsert"
+      ]
+    },
+    "BMRepeatRank": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRepeatRank.lean",
+      "sha256": "77d21e3f0f4f3fa94a46754effe2eba3d46eb73190ffe625ad2ea707ef1e0d5f",
+      "imports": [
+        "Init",
+        "BMRepeatTurn"
+      ]
+    },
+    "BMRepeatTurn": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRepeatTurn.lean",
+      "sha256": "38b633cd3dd3b716b91a94795f17eebb00672726eb562e2970f5275673cdb42d",
+      "imports": [
+        "Init",
+        "BMRepeat"
+      ]
+    },
+    "BMReserve": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMReserve.lean",
+      "sha256": "ae233e639da0da089b1554689e2bb94167878063392139eac55f4a6c65fbc929",
+      "imports": [
+        "Init",
+        "BMAlignedPump"
+      ]
+    },
+    "BMRising": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRising.lean",
+      "sha256": "406eaee4120b92f480036c0a19adb86f150012c305f78307ca906256b0e2ea46",
+      "imports": [
+        "Init",
+        "BMFirstCopy"
+      ]
+    },
+    "BMRisingCovered": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRisingCovered.lean",
+      "sha256": "691d2d86e56070b370fec47317773fb53703db517ff5eb285572ae8c2982e939",
+      "imports": [
+        "Init",
+        "BMRisingEnd"
+      ]
+    },
+    "BMRisingEnd": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMRisingEnd.lean",
+      "sha256": "37a7fd9936d76bb4f2c8cf1de1d7dae3a7409d2fb417956a5e598654ee451773",
+      "imports": [
+        "Init",
+        "BMRising"
+      ]
+    },
+    "BMScreen": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMScreen.lean",
+      "sha256": "3ebeef76649aabecd22d4f1492f148b12b817d9be76497eb6cdb3224d3cf1487",
+      "imports": [
+        "Init",
+        "BMErase"
+      ]
+    },
+    "BMSeam": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSeam.lean",
+      "sha256": "0d30386a5b857aea897c6b7462a2ee9511e76322ba798f9e6e532fdf13c50846",
+      "imports": [
+        "Init",
+        "BMRaised"
+      ]
+    },
+    "BMSeamSlide": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSeamSlide.lean",
+      "sha256": "0ec13bcd02b259f4c68b2f573dd60e30adc605df37a1e99b22937ecaaf9a4b37",
+      "imports": [
+        "Init",
+        "BMCycleRank"
+      ]
+    },
+    "BMSeparateRank": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSeparateRank.lean",
+      "sha256": "4b3f15bd34cb5e6b59f435d1679a9dcd26199ef569e55409ccabd730b0feedbd",
+      "imports": [
+        "Init",
+        "BMCapOutside"
+      ]
+    },
+    "BMShelter": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMShelter.lean",
+      "sha256": "617c4db01469e9e3975a15ef0838b3a48b85bd719f6c6f0e8cb985493a8ab82d",
+      "imports": [
+        "Init",
+        "BMUnsplit"
+      ]
+    },
+    "BMShield": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMShield.lean",
+      "sha256": "47dcbd521f33703ba557d988a41cef2d369950e3fd27ba81cae99345f1c2ae5a",
+      "imports": [
+        "Init",
+        "BMSplitTree"
+      ]
+    },
+    "BMShieldRank": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMShieldRank.lean",
+      "sha256": "badfaf876df08104436f755d0b264f49bcbcd8e040c0b2e56b52f240729a8fff",
+      "imports": [
+        "Init",
+        "BMShield"
+      ]
+    },
+    "BMShift": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMShift.lean",
+      "sha256": "c3c0e5e6a0e8e540ed20b3da483758f4a6f9496af28a21a38fe73aec1732e15d",
+      "imports": [
+        "Init",
+        "BMForest"
+      ]
+    },
+    "BMSibCopies": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSibCopies.lean",
+      "sha256": "15c30b47a06724e5346ea24f3e728b62f05a063d8dd03a20f736987389a3d742",
+      "imports": [
+        "Init",
+        "BMSibStrip"
+      ]
+    },
+    "BMSibData": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSibData.lean",
+      "sha256": "f0393c6f2c12ca863203345643f9f95e27995d08ea22dcf79308e3a207db06b5",
+      "imports": [
+        "Init",
+        "BMQuotient"
+      ]
+    },
+    "BMSibStrip": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSibStrip.lean",
+      "sha256": "c3d3c88ac46d0a69c33ce979113feb62581b5a9c405c29743f3ea243c43aeb57",
+      "imports": [
+        "Init",
+        "BMSibData"
+      ]
+    },
+    "BMSibling": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSibling.lean",
+      "sha256": "8ca8314748ffb10e5db1a1226b2a456b2caca8778a06a6aaf264e59e5dc50ebe",
+      "imports": [
+        "Init",
+        "BMSupply"
+      ]
+    },
+    "BMSlide": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSlide.lean",
+      "sha256": "e209b34f9892430935a908fcc8cf1a1fc5e9d648065edcbc1457f441c949e8dc",
+      "imports": [
+        "Init",
+        "BMInner"
+      ]
+    },
+    "BMSlideTurn": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSlideTurn.lean",
+      "sha256": "f4107cc84b12d571b3182468fbb9a6efb739ab3bdee09d31c81c19ce9894c004",
+      "imports": [
+        "Init",
+        "BMActive"
+      ]
+    },
+    "BMSlot": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSlot.lean",
+      "sha256": "4726bb15b33cd8a4fc462829949a431a432594ba0242d8c727e03f26caad99a5",
+      "imports": [
+        "Init",
+        "BMIntrinsic",
+        "BMCover"
+      ]
+    },
+    "BMSlotBook": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSlotBook.lean",
+      "sha256": "fc5a774071078461ab1a9ec5b1703228df0acbc14b3f86700d806c2de86cd837",
+      "imports": [
+        "Init",
+        "BMSlotScreen"
+      ]
+    },
+    "BMSlotOps": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSlotOps.lean",
+      "sha256": "2125ef438406cdece336234394667289bd50c4bd867e26d5a9552d54d6b72f20",
+      "imports": [
+        "Init",
+        "BMRepeatRank"
+      ]
+    },
+    "BMSlotOrder": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSlotOrder.lean",
+      "sha256": "c014a7f23fb4ae7bc97ab85cfbf4a5ad5ba95f36cc50635936b6ce841c1be28b",
+      "imports": [
+        "Init",
+        "BMBook"
+      ]
+    },
+    "BMSlotScreen": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSlotScreen.lean",
+      "sha256": "aac3da65c4440ccad1fb07cec54283ad8fb06ca94a6b873e701a58ea65f8bda6",
+      "imports": [
+        "Init",
+        "BMSlotOrder"
+      ]
+    },
+    "BMSplice": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSplice.lean",
+      "sha256": "3dd19a20965bf770604ad61402e744f613ebf89ac93f758c4a6cf75fa96222fc",
+      "imports": [
+        "Init",
+        "BMSlot"
+      ]
+    },
+    "BMSplit": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSplit.lean",
+      "sha256": "50a53c2925f8ea9fc4532b0532610f096ce42f6adcc520a07fa1e0627289e66c",
+      "imports": [
+        "Init",
+        "BMRegion"
+      ]
+    },
+    "BMSplitRank": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSplitRank.lean",
+      "sha256": "cb27cfde6093fa612de40ba4320a6dc6b1ff4286d8328157df6d355def70f7b5",
+      "imports": [
+        "Init",
+        "BMSplit"
+      ]
+    },
+    "BMSplitTree": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSplitTree.lean",
+      "sha256": "9a6ae941a8c18055e944232ed61966af2a5dc7709fac36537719cdef6cdd7c80",
+      "imports": [
+        "Init",
+        "BMTwinLower"
+      ]
+    },
+    "BMStage": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMStage.lean",
+      "sha256": "27bdf25f31c8a2f812ab9530f8d709abda8bfbae89367adab3b4c0b34dd02714",
+      "imports": [
+        "Init",
+        "BMOrbit"
+      ]
+    },
+    "BMStageCycle": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMStageCycle.lean",
+      "sha256": "2853f270caed00c2c616a3b64b9e56de51404a0d251e2b452396c78c3579a335",
+      "imports": [
+        "Init",
+        "BMCycle"
+      ]
+    },
+    "BMStitch": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMStitch.lean",
+      "sha256": "f02c9125f8fe55fc44a623bbf8a579500aefe127ca9b491c1e2d96aabe38c6de",
+      "imports": [
+        "Init",
+        "BMSibCopies"
+      ]
+    },
+    "BMSupply": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMSupply.lean",
+      "sha256": "31e1cafa297178c714f46bafb260ac971778b12cb5126bcd972a3c1629c5aea5",
+      "imports": [
+        "Init",
+        "BMTwig"
+      ]
+    },
+    "BMTable": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTable.lean",
+      "sha256": "f4f947321cbc1cd55e14550178ed9b331fa14cc2eb29204d5a7de23d528c3fa3",
+      "imports": [
+        "Init"
+      ]
+    },
+    "BMTailPair": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTailPair.lean",
+      "sha256": "9bf264b1a8b69fd71b90786f9f3061b65bff41b8678ef8a924f00f7e5ba90ebb",
+      "imports": [
+        "Init",
+        "BMFixedPair"
+      ]
+    },
+    "BMTrace": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTrace.lean",
+      "sha256": "ec4fca395ac8add6bb0827d7d7e2b7e8dba84a368aab313b0e229d2dde2664c6",
+      "imports": [
+        "Init",
+        "BMOrigin"
+      ]
+    },
+    "BMTransfer": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTransfer.lean",
+      "sha256": "d5643284c699cef3ca30cc8a9a720eb6dd7dfb8fe0796ea4a20da2193ad9d66d",
+      "imports": [
+        "Init",
+        "BMPeriod"
+      ]
+    },
+    "BMTransport": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTransport.lean",
+      "sha256": "d274f6fcec17f7f7c0459fcf33f80a2fad92b8422c30a12874aa570c86eb6850",
+      "imports": [
+        "Init",
+        "BMCombine"
+      ]
+    },
+    "BMTurn": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTurn.lean",
+      "sha256": "e4991c6f8fc9addcf215f8f5300a74e431904bb51e09ec4a899d6846891ed43a",
+      "imports": [
+        "Init",
+        "BMTable"
+      ]
+    },
+    "BMTwig": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTwig.lean",
+      "sha256": "226c22745c4cf95f22a88b74a6d94795af12ac22f3a8e34c8b469e68f1dfb08c",
+      "imports": [
+        "Init",
+        "BMAbsorb"
+      ]
+    },
+    "BMTwin": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTwin.lean",
+      "sha256": "bbacc8a7e11fa0c325aa673e86f7e10c60e82bac909f58ef2eb2c537cff37a95",
+      "imports": [
+        "Init",
+        "BMInnerCut"
+      ]
+    },
+    "BMTwinLower": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTwinLower.lean",
+      "sha256": "017119e70ee403ec9d9635f3b140b8be1da758788a7798a4084cad56052fd253",
+      "imports": [
+        "Init",
+        "BMHeadRank"
+      ]
+    },
+    "BMTwinSlide": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTwinSlide.lean",
+      "sha256": "c22b2de22651cc9ea2666b63b4bb1e0a444263930eb0f1efee4b66b685b978fb",
+      "imports": [
+        "Init",
+        "BMTwinValid"
+      ]
+    },
+    "BMTwinValid": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTwinValid.lean",
+      "sha256": "5ffae072d3c2bf5c1355c998347fc6ec2cd10181b6edc8d48e0f100a59cfcec0",
+      "imports": [
+        "Init",
+        "BMTwin"
+      ]
+    },
+    "BMTwoSlots": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMTwoSlots.lean",
+      "sha256": "35783556cea657bd917e9155045a2e50da2042454e2bbb0aa0e52a4b2106f7e3",
+      "imports": [
+        "Init",
+        "BMMix"
+      ]
+    },
+    "BMUnsplit": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMUnsplit.lean",
+      "sha256": "3d45fcbed67857d4dcffd28b6b9a0db9a96953c7710ccfe6ca24252fa287dba5",
+      "imports": [
+        "Init",
+        "BMSplitRank"
+      ]
+    },
+    "BMUpdate": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMUpdate.lean",
+      "sha256": "121f186c918d89480fcfffb81e3d9b96136d783835a37a2fc8958cf0a51e9600",
+      "imports": [
+        "Init",
+        "BMEdit"
+      ]
+    },
+    "BMVerified": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMVerified.lean",
+      "sha256": "75faebfce78ce55828b7df888db1be2b8a0ffa2292306199abaade37c56a5537",
+      "imports": [
+        "Init",
+        "BMConvert",
+        "BMShift",
+        "BMAcc"
+      ]
+    },
+    "BMWeaken": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMWeaken.lean",
+      "sha256": "b910b0b251550918db3b567dcdc0ed16f4481231f64b825ba1c1ea857ce9238c",
+      "imports": [
+        "Init",
+        "BMDelete"
+      ]
+    },
+    "BMWidth": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMWidth.lean",
+      "sha256": "fc6ee3f62a1c56826d2fef2c6353008e2bd3ebd143a36a13ab0eaa874c906167",
+      "imports": [
+        "Init",
+        "BMBitCount"
+      ]
+    },
+    "BMWitness": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/BMWitness.lean",
+      "sha256": "c30790e250aa5588ddc986bea03b7239017dc1daeab279194da1282cba4998c6",
+      "imports": [
+        "Init",
+        "BMTwinSlide"
+      ]
+    },
+    "FiniteDemandClosedSupply": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandClosedSupply.lean",
+      "sha256": "663daeb82308c163c8211e66ae5460367dff7436083084d2887e351bbff19ba6",
+      "imports": [
+        "Init",
+        "FiniteDemandEndpointAgreement",
+        "FiniteDemandFinitaryClosure",
+        "FiniteDemandOrdinalHeight"
+      ]
+    },
+    "FiniteDemandCore": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandCore.lean",
+      "sha256": "0478abd8771233e01e3c229536f8c3894edbf6746649437d5e6bbc02874c6edc",
+      "imports": [
+        "Init",
+        "Mathlib.SetTheory.Ordinal.Basic",
+        "Mathlib.Order.RelClasses",
+        "OrdinalFormal.ReflectionTransport"
+      ]
+    },
+    "FiniteDemandEndpointAgreement": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandEndpointAgreement.lean",
+      "sha256": "39b0d02681f716d1dc43bc4694cc9905625c53263b8197f294dd17ad7d9f1667",
+      "imports": [
+        "Init",
+        "FiniteDemandWitnesses"
+      ]
+    },
+    "FiniteDemandFinitaryClosure": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandFinitaryClosure.lean",
+      "sha256": "862e5e7f958e54e5798a66601a51ee0ffb1c71af3b89a683284f6e8d219acb9a",
+      "imports": [
+        "Init",
+        "Mathlib.Data.Set.Countable",
+        "Mathlib.Data.List.Basic"
+      ]
+    },
+    "FiniteDemandHostAmbient": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandHostAmbient.lean",
+      "sha256": "d8d23903490dab6b6b16ffd8ff83c7aec850f3ba945b7a822bb20a55a10aa781",
+      "imports": [
+        "Init",
+        "FiniteDemandInitialRepresentation",
+        "Mathlib.SetTheory.Cardinal.Aleph"
+      ]
+    },
+    "FiniteDemandInitialRepresentation": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandInitialRepresentation.lean",
+      "sha256": "abd287de4ebaf71798bb9c7cd8de71c27846b372fd01cd5829853764f8c4c227",
+      "imports": [
+        "Init",
+        "FiniteDemandClosedSupply",
+        "OrdinalFormal.ColumnRepresentation"
+      ]
+    },
+    "FiniteDemandOrdinalHeight": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandOrdinalHeight.lean",
+      "sha256": "f760e1ad8a3f793e59f4400a1b593b6e3caf70df396af89c25fc6509e42ec9e9",
+      "imports": [
+        "Init",
+        "Mathlib.SetTheory.Ordinal.Family",
+        "Mathlib.Data.Set.Countable"
+      ]
+    },
+    "FiniteDemandRecursion": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandRecursion.lean",
+      "sha256": "a4bc0b64194c2007f27d4283b8a672c147292c405ba7de9d090b879ad5bb9a3e",
+      "imports": [
+        "Init",
+        "FiniteDemandCore"
+      ]
+    },
+    "FiniteDemandReflection": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandReflection.lean",
+      "sha256": "9cec3f77de54c9bdd126d4c9259b231dc5cbfe2384f75ad7ab551b0d63aa9ffa",
+      "imports": [
+        "Init",
+        "FiniteDemandRecursion"
+      ]
+    },
+    "FiniteDemandWitnesses": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/FiniteDemandWitnesses.lean",
+      "sha256": "f8e9dfecb0db0e3c5f91c2c09620dfa4d358f2be24795edc9a39f765b56b76e3",
+      "imports": [
+        "Init",
+        "FiniteDemandReflection",
+        "Mathlib.Data.List.Shortlex",
+        "Mathlib.Order.WellFounded",
+        "Mathlib.Data.Countable.Basic"
+      ]
+    },
+    "OrdinalFormal.ColumnRepresentation": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/OrdinalFormal/ColumnRepresentation.lean",
+      "sha256": "13cc4df4ac86d00ba5a41a4f0faeac30078f807e440975862cda4dc8d56425e6",
+      "imports": [
+        "Init",
+        "OrdinalFormal.Columns",
+        "OrdinalFormal.ReflectionTransport"
+      ]
+    },
+    "OrdinalFormal.Columns": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/OrdinalFormal/Columns.lean",
+      "sha256": "9ca6fa12bd47e29771ecabe5623008542f4ab0b12072d25ee33ccef17bda84d4",
+      "imports": [
+        "Init",
+        "Std"
+      ]
+    },
+    "OrdinalFormal.ReflectionTransport": {
+      "path": "tb1/research/bms-levels-review/googology-misc-e1ee3d97f72438956ca32e4978f58d4b9cdfd15d/bms-levels/lean/shared/OrdinalFormal/ReflectionTransport.lean",
+      "sha256": "9fdb5764b5a040b497519655e2e56c53207c772889446ca096665d931cceee7c",
+      "imports": [
+        "Init",
+        "Std"
+      ]
+    },
+    "ZeroY.BMS.AnyArray": {
+      "path": "ptopin/ZeroY/BMS/AnyArray.lean",
+      "sha256": "331c0db08f9bc14a36c1c99f2d2cf8f23c0b247bf044e912ed9f3fc555f0e4e1",
+      "imports": [
+        "Init",
+        "YesMetaZFC.BMS.WellFoundedness"
+      ]
+    },
+    "ZeroY.BMS.PaddedDescent": {
+      "path": "ptopin/ZeroY/BMS/PaddedDescent.lean",
+      "sha256": "718680bae808b68aa9434f10cb2b55942a90445ec6879c09c7dfa58f0f9d7d27",
+      "imports": [
+        "Init",
+        "ZeroY.PaddedOrder",
+        "ZeroY.BMS.AnyArray",
+        "ZeroY.Transport"
+      ]
+    },
+    "ZeroY.Decode": {
+      "path": "ptopin/ZeroY/Decode.lean",
+      "sha256": "97297aca0e787a55af9702970afb6ac54f96dfb46f04e41feb832fc49b968e50",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain",
+        "YesMetaZFC.BMS.Array"
+      ]
+    },
+    "ZeroY.Dynamics.Definitions": {
+      "path": "ptopin/ZeroY/Dynamics/Definitions.lean",
+      "sha256": "9b9fa7a80b57c18317afa3d2244e1b7d8e64eeb533925f4af24d60fc6eafb8ca",
+      "imports": [
+        "Init",
+        "ZeroY.Expansion",
+        "ZeroY.Transport"
+      ]
+    },
+    "ZeroY.Dynamics.Equivalence": {
+      "path": "ptopin/ZeroY/Dynamics/Equivalence.lean",
+      "sha256": "daa9b0713d87b0ebeef6d07ca13b835786404368891950fa81862cba83746cd4",
+      "imports": [
+        "Init",
+        "ZeroY.Dynamics.Prefix",
+        "ZeroY.Seed"
+      ]
+    },
+    "ZeroY.Dynamics.Prefix": {
+      "path": "ptopin/ZeroY/Dynamics/Prefix.lean",
+      "sha256": "c2db8d95fb715663185ce7047e7dea7757ca93245da440526dcecd2f0a8d2d45",
+      "imports": [
+        "Init",
+        "ZeroY.Dynamics.Definitions",
+        "ZeroY.Expansion.Conjugacy"
+      ]
+    },
+    "ZeroY.Encode": {
+      "path": "ptopin/ZeroY/Encode.lean",
+      "sha256": "b5bc022d94d9f188d77cc8b87b797f77bd9c5635a2d10914bc54d9a021f31efe",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain",
+        "YesMetaZFC.BMS.Expansion"
+      ]
+    },
+    "ZeroY.Expansion": {
+      "path": "ptopin/ZeroY/Expansion.lean",
+      "sha256": "45cc6e7a600a6144bf41985a69c2e7ed69955d83e53a310ec3f6fff72511c20a",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain.Roots",
+        "ZeroY.Decode"
+      ]
+    },
+    "ZeroY.Expansion.Conjugacy": {
+      "path": "ptopin/ZeroY/Expansion/Conjugacy.lean",
+      "sha256": "b2c61cdde4bd7a89a3b3c5bd8380ac1645bb6b081653251f4ef47655bc21ef9b",
+      "imports": [
+        "Init",
+        "ZeroY.Expansion.CopyRows",
+        "ZeroY.Expansion.Prefix",
+        "ZeroY.Structural.Recognition",
+        "ZeroY.Structural.Expansion"
+      ]
+    },
+    "ZeroY.Expansion.Context": {
+      "path": "ptopin/ZeroY/Expansion/Context.lean",
+      "sha256": "27e68f3bee476089fe6860501523b1ce6e0a01966345af4e8e71593f4df18a17",
+      "imports": [
+        "Init",
+        "ZeroY.Expansion",
+        "ZeroY.Image",
+        "YesMetaZFC.BMS.Decomposition"
+      ]
+    },
+    "ZeroY.Expansion.CopyRows": {
+      "path": "ptopin/ZeroY/Expansion/CopyRows.lean",
+      "sha256": "af199762df3e32d558fbc3f96384bffaf455848d55259227014adf86da65616c",
+      "imports": [
+        "Init",
+        "ZeroY.Expansion.Context",
+        "ZeroY.Structural.ExpansionCoordinates",
+        "ZeroY.Structural.ExpansionParentAlignment",
+        "ZeroY.Structural.DecodeTower"
+      ]
+    },
+    "ZeroY.Expansion.Prefix": {
+      "path": "ptopin/ZeroY/Expansion/Prefix.lean",
+      "sha256": "bef5820249ea0618fb6fdfe707e658d4435077058844d965157d1c97a927c573",
+      "imports": [
+        "Init",
+        "ZeroY.Expansion.Context",
+        "ZeroY.PaddedExt",
+        "ZeroY.OrderEmbedding",
+        "ZeroY.Structural.Prefix"
+      ]
+    },
+    "ZeroY.Forest.AncestorMonotone": {
+      "path": "ptopin/ZeroY/Forest/AncestorMonotone.lean",
+      "sha256": "6741786b54af968be053c7301c739a9de12e8ba612d56236d59678755d5e3351",
+      "imports": [
+        "Init",
+        "ZeroY.Forest.MatrixParents",
+        "ZeroY.Mountain.CommonChain"
+      ]
+    },
+    "ZeroY.Forest.Blocker": {
+      "path": "ptopin/ZeroY/Forest/Blocker.lean",
+      "sha256": "2fc316a118b79a5f659920b64459d8393ac4c9e7056e0bec86cd01b2e58affe7",
+      "imports": [
+        "Init",
+        "ZeroY.Forest.Stack"
+      ]
+    },
+    "ZeroY.Forest.Comparison": {
+      "path": "ptopin/ZeroY/Forest/Comparison.lean",
+      "sha256": "6d383db4a1a349eda69ff1700a62ecc19041927b28c08eb4abfc88f0e1f17e76",
+      "imports": [
+        "Init",
+        "ZeroY.Forest.Stack"
+      ]
+    },
+    "ZeroY.Forest.MatrixParents": {
+      "path": "ptopin/ZeroY/Forest/MatrixParents.lean",
+      "sha256": "02a5ab7de33967e83a70dd03da1e249ea6ca999efc09861c3b0b686c39ff4485",
+      "imports": [
+        "Init",
+        "ZeroY.Forest.Comparison",
+        "ZeroY.Mountain.Roots",
+        "ZeroY.BMS.PaddedDescent"
+      ]
+    },
+    "ZeroY.Forest.Stack": {
+      "path": "ptopin/ZeroY/Forest/Stack.lean",
+      "sha256": "3b1b3284032d60cb899a9aaae83cc7344ff87487c7274247d4368fe9470d63de",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain.Termination",
+        "YesMetaZFC.BMS.Ancestor"
+      ]
+    },
+    "ZeroY.Image": {
+      "path": "ptopin/ZeroY/Image.lean",
+      "sha256": "b4d9a55f59c302c82d97df4d0b725f12f49a94c6dc8dbda4d5391e01667c9d9a",
+      "imports": [
+        "Init",
+        "ZeroY.RoundTrip"
+      ]
+    },
+    "ZeroY.MatrixOrder": {
+      "path": "ptopin/ZeroY/MatrixOrder.lean",
+      "sha256": "f466563b6031063a5350b9d2b3c64971e38ed0aab1e7b738c7a09313e9201ced",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain"
+      ]
+    },
+    "ZeroY.Mountain": {
+      "path": "ptopin/ZeroY/Mountain.lean",
+      "sha256": "8e9e856d0d8413b9037db13f37827e8e477c7317acbdd2b24222e9b52931c8e2",
+      "imports": [
+        "Init",
+        "ZeroY.Syntax",
+        "YesMetaZFC.BMS.Reference"
+      ]
+    },
+    "ZeroY.Mountain.CommonChain": {
+      "path": "ptopin/ZeroY/Mountain/CommonChain.lean",
+      "sha256": "cb37492eeeac14f0722342599922bb65601c049067cfaf8add586f6c89ec5dfe",
+      "imports": [
+        "Init",
+        "ZeroY.OrderEmbedding"
+      ]
+    },
+    "ZeroY.Mountain.Encoding": {
+      "path": "ptopin/ZeroY/Mountain/Encoding.lean",
+      "sha256": "48b4d574ddd8ca7114b9ed381f2e0cb2a75c1c83f1a945effc9658770b4002c6",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain.Termination",
+        "ZeroY.MatrixOrder",
+        "ZeroY.Encode"
+      ]
+    },
+    "ZeroY.Mountain.Roots": {
+      "path": "ptopin/ZeroY/Mountain/Roots.lean",
+      "sha256": "e7a2a688ab637fae6c189021321c0e930415015597be8cd45788b200231deb59",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain.SumInverse",
+        "YesMetaZFC.BMS.Ancestor"
+      ]
+    },
+    "ZeroY.Mountain.SumInverse": {
+      "path": "ptopin/ZeroY/Mountain/SumInverse.lean",
+      "sha256": "143777a74b52d3ba6aaeee6a2df45fa98ab4fc0241829ef72d2b45f8ffef3a9b",
+      "imports": [
+        "Init",
+        "ZeroY.Decode",
+        "ZeroY.Mountain.Termination"
+      ]
+    },
+    "ZeroY.Mountain.Termination": {
+      "path": "ptopin/ZeroY/Mountain/Termination.lean",
+      "sha256": "9526db6a5b0828c703d10174eba98b0088f8f890ff9058715e15c9771f6a328f",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain",
+        "YesMetaZFC.BMS.Parent"
+      ]
+    },
+    "ZeroY.OrderEmbedding": {
+      "path": "ptopin/ZeroY/OrderEmbedding.lean",
+      "sha256": "821e752eecf956d6be04d60a02ecf7da11c69231987aab7e154a0a693d261561",
+      "imports": [
+        "Init",
+        "ZeroY.Forest.Comparison",
+        "ZeroY.Mountain.Roots",
+        "ZeroY.Mountain.Encoding",
+        "ZeroY.SequenceOrder",
+        "ZeroY.BMS.PaddedDescent"
+      ]
+    },
+    "ZeroY.PaddedExt": {
+      "path": "ptopin/ZeroY/PaddedExt.lean",
+      "sha256": "7308a4895baad19479b9b0fa2473711fc73f2cc5fba3e70bbc422df04ffce800",
+      "imports": [
+        "Init",
+        "ZeroY.RoundTrip"
+      ]
+    },
+    "ZeroY.PaddedOrder": {
+      "path": "ptopin/ZeroY/PaddedOrder.lean",
+      "sha256": "e5223e4786daa455ed130571d5538502dd71b6762d76b20315e98d08f68d3a58",
+      "imports": [
+        "Init",
+        "ZeroY.MatrixOrder"
+      ]
+    },
+    "ZeroY.Reversible": {
+      "path": "ptopin/ZeroY/Reversible.lean",
+      "sha256": "187e3d74ff94488492c2ddc38a1340ff0e8513c71c052bfac70bdc2a7b68bc7a",
+      "imports": [
+        "Init",
+        "ZeroY.Image",
+        "ZeroY.OrderEmbedding",
+        "ZeroY.Transport"
+      ]
+    },
+    "ZeroY.RoundTrip": {
+      "path": "ptopin/ZeroY/RoundTrip.lean",
+      "sha256": "dfce8a1d169f8018e5ec71e0b30bed4d5e206947afb4ba14d37bc742b6ab1412",
+      "imports": [
+        "Init",
+        "ZeroY.Mountain.Roots",
+        "ZeroY.Mountain.Encoding",
+        "ZeroY.Forest.Stack",
+        "ZeroY.BMS.PaddedDescent"
+      ]
+    },
+    "ZeroY.Seed": {
+      "path": "ptopin/ZeroY/Seed.lean",
+      "sha256": "341fa06424c2c70273d4568364ba4791afe6ddcd7ba78b4ab11d29d369aacc98",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.Recognition"
+      ]
+    },
+    "ZeroY.SequenceOrder": {
+      "path": "ptopin/ZeroY/SequenceOrder.lean",
+      "sha256": "d3572a9f7d7a88f543beab152f294234f0df1b1dde26f101a6e2364cdc768fd8",
+      "imports": [
+        "Init",
+        "ZeroY.Syntax"
+      ]
+    },
+    "ZeroY.Structural.BlockerExpansion": {
+      "path": "ptopin/ZeroY/Structural/BlockerExpansion.lean",
+      "sha256": "0370d5cab8539609d1d9230e602035e3d1e319b1225e2b895d1c0110595ff870",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.DepthExpansion"
+      ]
+    },
+    "ZeroY.Structural.CopyOrder": {
+      "path": "ptopin/ZeroY/Structural/CopyOrder.lean",
+      "sha256": "dac0abac5e4d1577a81604217fffecd8ae0602ec8dad238d6016bfcd1cb1ed76",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.ExpansionCoordinates",
+        "ZeroY.Forest.MatrixParents",
+        "ZeroY.Forest.Comparison",
+        "ZeroY.Forest.AncestorMonotone",
+        "ZeroY.Mountain.CommonChain"
+      ]
+    },
+    "ZeroY.Structural.DecodeTower": {
+      "path": "ptopin/ZeroY/Structural/DecodeTower.lean",
+      "sha256": "1510f4d4862bddad28525420892b52e6a2613534e0ba2540c485db6d37f76807",
+      "imports": [
+        "Init",
+        "ZeroY.Reversible",
+        "ZeroY.Structural.Prefix",
+        "ZeroY.Mountain.CommonChain"
+      ]
+    },
+    "ZeroY.Structural.DepthExpansion": {
+      "path": "ptopin/ZeroY/Structural/DepthExpansion.lean",
+      "sha256": "6d50dc2262431a45a960176a7025bfd9700275c978f90499a1ceb46f5b51719d",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.ExpansionCoordinates"
+      ]
+    },
+    "ZeroY.Structural.Expansion": {
+      "path": "ptopin/ZeroY/Structural/Expansion.lean",
+      "sha256": "de7748d16f23baa2233fa153ecb9a5bc4a7c90b16babb2f75d44aa90a4797ac0",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.BlockerExpansion",
+        "ZeroY.Structural.CopyOrder"
+      ]
+    },
+    "ZeroY.Structural.ExpansionCoordinates": {
+      "path": "ptopin/ZeroY/Structural/ExpansionCoordinates.lean",
+      "sha256": "b6390e7ec58592a209276c8675fcdad564b4eceddd08455cae383e79b0991688",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.ExpansionParents"
+      ]
+    },
+    "ZeroY.Structural.ExpansionParentAlignment": {
+      "path": "ptopin/ZeroY/Structural/ExpansionParentAlignment.lean",
+      "sha256": "0a3283aec654b9a3d83a4293d25432a4e515f1ed52d1cbbff9a597b7ca155ac4",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.ExpansionParents",
+        "ZeroY.Expansion"
+      ]
+    },
+    "ZeroY.Structural.ExpansionParents": {
+      "path": "ptopin/ZeroY/Structural/ExpansionParents.lean",
+      "sha256": "2ab4c61f527de313573f72a37ba80ef1da7e92a48737eac17e2dcb7a6cfb0bd7",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.Prefix",
+        "YesMetaZFC.BMS.Lemma25"
+      ]
+    },
+    "ZeroY.Structural.Prefix": {
+      "path": "ptopin/ZeroY/Structural/Prefix.lean",
+      "sha256": "9dbfb8a984d5afb9b2147eebaa60226a13b58d8cea8dbbb490695ffea6875fa8",
+      "imports": [
+        "Init",
+        "ZeroY.BMS.PaddedDescent"
+      ]
+    },
+    "ZeroY.Structural.Recognition": {
+      "path": "ptopin/ZeroY/Structural/Recognition.lean",
+      "sha256": "f6833f95da3c44e696dbcf7157ee0eaa576420fc3c992a87d44cc154cec91fa6",
+      "imports": [
+        "Init",
+        "ZeroY.Structural.DecodeTower",
+        "ZeroY.Forest.Blocker",
+        "ZeroY.Forest.MatrixParents",
+        "ZeroY.PaddedExt"
+      ]
+    },
+    "ZeroY.Syntax": {
+      "path": "ptopin/ZeroY/Syntax.lean",
+      "sha256": "4d57490168005abc0b7585aca6b727369e12d4d7b21cfe10b4036423391ca326",
+      "imports": [
+        "Init",
+        "Lean"
+      ]
+    },
+    "ZeroY.Transport": {
+      "path": "ptopin/ZeroY/Transport.lean",
+      "sha256": "94cc5ebb5c7206cc5dbc594599ddea5cd15b3cfebadff6887c9e4173dd9f66b3",
+      "imports": [
+        "Init",
+        "Lean"
+      ]
+    },
+    "ZeroYNormalization.Bridge": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Bridge.lean",
+      "sha256": "9dd636668379480511db3f566a997afad62f732582437ce64564588eeac48911",
+      "imports": [
+        "Init",
+        "ZeroY.Dynamics.Equivalence",
+        "ZeroY.Structural.Expansion",
+        "ZeroY.BMS.PaddedDescent",
+        "BMLevels",
+        "BMShift"
+      ]
+    },
+    "ZeroYNormalization.Expansion": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Expansion.lean",
+      "sha256": "2a63806955599fa76f2f206f704b7bd36474a2375127c38ad3195f0ccb6480ca",
+      "imports": [
+        "Init",
+        "ZeroYNormalization.Bridge"
+      ]
+    },
+    "ZeroYNormalization.Generated": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Generated.lean",
+      "sha256": "05351930037c08069e6777c890de525046e9f9b5f17dabddadbcd74cfd0ba0bd",
+      "imports": [
+        "Init",
+        "ZeroYNormalization.Expansion"
+      ]
+    },
+    "ZeroYNormalization.Rank": {
+      "path": "tb1/formalization/Normalization/ZeroYNormalization/Rank.lean",
+      "sha256": "989393f8a8118ff2622a03bffd77f96ea7fb256b17fa9b59b900319ef1d57d4d",
+      "imports": [
+        "Init",
+        "ZeroYNormalization.Generated",
+        "BMVerified"
+      ]
+    }
+  }
+}

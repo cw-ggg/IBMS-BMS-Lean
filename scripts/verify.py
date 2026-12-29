@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Rebuild Proof, audit all local declarations and replay the joint proof closure from scratch."""
+import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from graphlib import TopologicalSorter
+import hashlib
+import heapq
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+
+PROOF = Path('Proof')
+BUILD = Path('.build')
+OUT = BUILD / 'proof'
+CHECK = BUILD / 'verify'
+REPLAY = BUILD / 'repos/ptopin/Replay.lean'
+UPSTREAM = BUILD / 'upstream'
+STRICT = ['-j2', '-DElab.async=false', '-DwarningAsError=true']
+
+# Theorem names and their defining modules, checked again in the imported kernel environment.
+GROUPS = [
+    ('R5IBOrderFinal', 'ZeroY.IBMS', 'first_question iRank_eq bRank_eq iDomainWO bDomainWO'),
+    ('R5IBOrderIBMS', 'ZeroY.IBMS', 'step_wellFounded rank_le'),
+    ('R5IBOrderGenerated', 'ZeroY.IBMS', 'generated_order_rank generated_typein ordinary_typein common_rank_le'),
+    ('R5IBRank', 'ZeroY.RankBridge', 'Laws.generated_order_rank Laws.order_rank'),
+    ('R5IBRankBoundary', 'ZeroY.RankBridge', 'Laws.typein_eq'),
+    ('R5IBRankInstances', 'ZeroY.RankBridge', 'ordinary_order_rank'),
+    ('R5IBStrict', 'ZeroY.IBMS.Strict',
+     'n2_counterexample n2_not_strict endpoints_as_written closed_domain_eq strict_domain_eq same_rank'),
+    ('R5IBStrictDirect', 'ZeroY.IBMS.Strict', 'both_runs'),
+    ('R5IBCoreStable', 'ZeroY.IBMS', 'I_prefix'),
+]
+ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
+
+
+def sources():
+    files = {}
+    manifest = []
+    if PROOF.is_symlink() or any(p.is_symlink() for p in PROOF.rglob('*')):
+        raise SystemExit('Symbolic links in Proof are not allowed')
+    for path in sorted(PROOF.rglob('*.lean'), key=lambda p: p.as_posix()):
+        name = '.'.join(path.relative_to(PROOF).with_suffix('').parts)
+        if not re.fullmatch(r'[A-Za-z]\w*(?:\.[A-Za-z]\w*)*', name) or name in files:
+            raise SystemExit(f'Invalid or duplicate module {path}')
+        if path != PROOF / (name.replace('.', '/') + '.lean'):
+            raise SystemExit(f'Invalid module path {path}')
+        code = path.read_bytes()
+        manifest.append(f'{hashlib.sha256(code).hexdigest()}  {path.as_posix()}')
+        if re.search(rb'\b(sorry|sorryAx|axiom|unsafe|native_decide|admit)\b', code):
+            raise SystemExit(f'Forbidden token in {path}')
+        files[name] = path
+    if not ROOTS or len({n for _, n in ROOTS}) != len(ROOTS) or any(m not in files for m, _ in ROOTS):
+        raise SystemExit('Incomplete proof root inventory')
+    data = ('\n'.join(manifest) + '\n').encode()
+    if data != Path('PROOF.sha256').read_bytes():
+        raise SystemExit('Proof sources differ from PROOF.sha256')
+    return files, data
+
+
+def environment(files, lock):
+    if hashlib.sha256(REPLAY.read_bytes()).hexdigest() != lock['replaySHA256']:
+        raise SystemExit('Replay.lean differs from upstream lock')
+    if (UPSTREAM / 'upstream-modules.txt').read_text().splitlines() != sorted(lock['modules']):
+        raise SystemExit('Upstream inventory differs from lock')
+    for name in lock['modules']:
+        if name in files or not (UPSTREAM / (name.replace('.', '/') + '.olean')).is_file():
+            raise SystemExit(f'Conflicting or missing upstream module {name}')
+    libs = [Path(p).resolve() for p in os.environ.get('LIBS', '').split(os.pathsep) if p]
+    if not libs or not all(p.is_dir() for p in libs):
+        raise SystemExit('Set LIBS to the external libraries first')
+    if any(os.pathsep in str(base.resolve()) for base in [UPSTREAM, *libs]):
+        raise SystemExit('Invalid input directory')
+    for base in [UPSTREAM, *libs]:
+        for name in files:
+            obj = base / (name.replace('.', '/') + '.olean')
+            if obj.exists():
+                raise SystemExit(f'Stale Proof object in input search path: {obj}')
+    for dest in [OUT, CHECK]:
+        if dest.is_symlink() or os.pathsep in str(dest.resolve()):
+            raise SystemExit(f'Invalid output directory {dest}')
+        dest.mkdir(exist_ok=True)
+        if any(dest.iterdir()):
+            raise SystemExit(f'Use a new or empty directory for {dest}')
+    env = os.environ.copy()
+    env.pop('LEAN_SRC_PATH', None)
+    env['LEAN_PATH'] = os.pathsep.join(str(p.resolve()) for p in [OUT, UPSTREAM, *libs])
+    return env
+
+
+def dependencies(lean, env, files, lock):
+    headers = subprocess.check_output([lean, '--deps-json', '--stdin'], env=env, text=True,
+                                      input=''.join(f'{p}\n' for p in files.values()))
+    graph, direct = {}, set()
+    for name, header in zip(files, json.loads(headers)['imports'], strict=True):
+        if header['errors']:
+            raise SystemExit(f"Invalid imports {name}: {header['errors']}")
+        deps = {i['module'] for i in header['result']['imports']}
+        direct.update(deps - files.keys() - {'Init', 'Std', 'Lean'})
+        graph[name] = sorted(deps & files.keys())
+    expected = set(lock['roots']) | set(lock['proofExternal'])
+    if direct != expected:
+        raise SystemExit(f'Proof imports differ from lock: {sorted(direct ^ expected)}')
+    order = list(TopologicalSorter(graph).static_order())
+    depth = dict.fromkeys(order, 0)
+    for name in reversed(order):
+        for dep in graph[name]:
+            depth[dep] = max(depth[dep], depth[name] + 1)
+    return graph, depth
+
+
+def run(lean, env, args, log, cwd=None):
+    with log.open('w') as stream:
+        result = subprocess.run([lean, *STRICT, *args], env=env, cwd=cwd,
+                                stdout=stream, stderr=subprocess.STDOUT)
+    if result.returncode:
+        raise SystemExit(f'Lean failed ({result.returncode}), see {log}\n' + log.read_text()[-3000:])
+    return log.read_text().splitlines()
+
+
+def compile_all(lean, env, files, graph, depth, jobs):
+    logs = CHECK / 'compile'
+    logs.mkdir()
+
+    def compile_one(name):
+        path = files[name]
+        obj = OUT / path.relative_to(PROOF).with_suffix('.olean')
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        if obj.exists():
+            raise SystemExit(f'Unexpected existing compiler output {obj}')
+        run(lean, env, ['-R', PROOF, '-o', obj, path], logs / (name + '.log'))
+        if not obj.is_file():
+            raise SystemExit(f'Missing compiler output {obj}')
+
+    scheduler = TopologicalSorter(graph)
+    scheduler.prepare()
+    ready, pending, done = [], {}, 0
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while scheduler.is_active():
+            for name in scheduler.get_ready():
+                heapq.heappush(ready, (-depth[name], name))
+            while ready and len(pending) < jobs:
+                _, name = heapq.heappop(ready)
+                pending[pool.submit(compile_one, name)] = name
+            for future in wait(pending, return_when=FIRST_COMPLETED).done:
+                future.result()
+                scheduler.done(pending.pop(future))
+                done += 1
+                if done % 10 == 0 or done == len(files):
+                    print(f'Compiled {done}/{len(files)}', flush=True)
+
+
+def audit(lean, env, modules):
+    log = CHECK / 'audit.log'
+    script = Path('scripts/Audit.lean.in').read_text()
+    script = script.replace('-- MODULE_IMPORTS', '\n'.join('import ' + m for m in modules))
+    script = script.replace('-- MODULE_NAMES', ', '.join('`' + m for m in modules))
+    script += ''.join(f'\n#check @{n}\n#print axioms {n}\n' for _, n in ROOTS)
+    audit_file = CHECK / 'R5IBMSAudit.lean'
+    audit_file.write_text(script)
+    lines = run(lean, env, [audit_file], log)
+    for _, name in ROOTS:
+        report = [s for s in lines if s.startswith(f"'{name}' ")]
+        if len(report) != 1:
+            raise SystemExit(f'Missing or duplicate axiom report for {name}, see {log}')
+        prefix = f"'{name}' "
+        text = report[0].removeprefix(prefix)
+        if text != 'does not depend on any axioms':
+            match = re.fullmatch(r'depends on axioms: \[(.+)\]', text)
+            if not match or set(match[1].split(', ')) - {'propext', 'Classical.choice', 'Quot.sound'}:
+                raise SystemExit(f'Unexpected axioms for {name}, see {log}')
+        print(report[0])
+    summary = next((re.fullmatch(rf'Axiom audit passed for ([1-9]\d*) records, ([1-9]\d*) '
+                                 rf'unique declarations across {len(modules)} modules', s)
+                    for s in lines if s.startswith('Axiom audit passed')), None)
+    if not summary:
+        raise SystemExit(f'Incomplete axiom audit, see {log}')
+    print(summary[0], flush=True)
+    repeated = [s for s in lines if s.startswith('duplicate ')]
+    if len(repeated) != int(summary[1]) - int(summary[2]):
+        raise SystemExit('Inconsistent duplicate count')
+    print(f'Duplicate records checked: {len(repeated)}', flush=True)
+
+    log = CHECK / 'replay.log'
+    lines = run(lean, env, ['--run', REPLAY, *modules], log)
+    if lines != [f'{len(modules)} modules, {summary[2]} unique declarations, 0 unsafe or partial',
+                 'joint kernel replay complete']:
+        raise SystemExit(f'Unexpected joint replay result, see {log}')
+    print(*lines, sep='\n', flush=True)
+
+    closure = CHECK / 'R5IBMSClosure.lean'
+    script = Path('scripts/IBMSClosure.lean.in').read_text()
+    entries = ',\n    '.join(f'(`{m}, `{n})' for m, n in ROOTS)
+    closure.write_text(script.replace('-- ROOTS', entries))
+    log = CHECK / 'closure.log'
+    lines = run(lean, env, ['--run', closure.name], log, cwd=CHECK)
+    if ([s.split()[:2] for s in lines if s.startswith('root=')] !=
+            [['root=' + n, 'module=' + m] for m, n in ROOTS]
+            or not any(s.startswith('empty_imports=0 ') for s in lines)
+            or not re.fullmatch(r'closure kernel replay complete: types=[1-9]\d* '
+                                r'values=[1-9]\d* unsafe_or_partial=0', lines[-1])):
+        raise SystemExit(f'Incomplete proof replay, see {log}')
+    print(*lines, sep='\n', flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('-j', '--jobs', type=int, default=1, help='parallel module builds')
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error('jobs must be positive')
+    prefix = subprocess.check_output(['lean', '--print-prefix'], text=True).strip()
+    lean = Path(prefix).resolve() / 'bin' / 'lean'
+    lock = json.loads(Path('scripts/upstream-lock.json').read_bytes())
+    if subprocess.check_output([lean, '--short-version'], text=True).strip() != '4.33.1' or lock['lean'] != '4.33.1':
+        parser.error('Lean 4.33.1 required')
+    files, manifest = sources()
+    env = environment(files, lock)
+    print(f'Lean 4.33.1, PROOF.sha256 digest {hashlib.sha256(manifest).hexdigest()}', flush=True)
+    graph, depth = dependencies(lean, env, files, lock)
+    compile_all(lean, env, files, graph, depth, args.jobs)
+    audit(lean, env, sorted(files))
+    if sources() != (files, manifest):
+        raise SystemExit('Source list changed during verification')
+    print(f'Verification complete. Logs and proof graph in {CHECK}')
+
+
+if __name__ == '__main__':
+    main()

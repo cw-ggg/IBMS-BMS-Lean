@@ -1,0 +1,29 @@
+import Lean
+-- MODULE_IMPORTS
+
+open Lean in
+run_elab do
+  let env ← getEnv
+  let mods : List Name := [-- MODULE_NAMES
+    ]
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut seen : Std.HashMap Name (Name × ConstantInfo) := {}
+  let mut total := 0
+  for mod in mods do
+    let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
+    let data := env.header.moduleData[idx.toNat]!
+    for ci in data.constants do
+      if ci.isUnsafe || ci.isPartial || ci.isAxiom then throwError "unexpected declaration {ci.name}"
+      if let some (first, prev) := seen[ci.name]? then
+        unless first != mod && ci.isTheorem && prev.isTheorem &&
+            ci.levelParams == prev.levelParams && ci.all == prev.all &&
+            Expr.equal ci.type prev.type && Expr.equal (ci.value! true) (prev.value! true) do
+          throwError "inconsistent duplicate {ci.name} in {mod} and {first}"
+        IO.println s!"duplicate {ci.name} {first} {mod}"
+      else
+        seen := seen.insert ci.name (mod, ci)
+      for dep in ← collectAxioms ci.name do
+        unless allowed.contains dep do throwError "unexpected assumption {dep} in {ci.name}"
+    total := total + data.constants.size
+  if total == 0 then throwError "empty audit"
+  IO.println s!"Axiom audit passed for {total} records, {seen.size} unique declarations across {mods.length} modules"
