@@ -41,6 +41,7 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
 | 参数 | 添加的数字 | Lean 定理 |
 | --- | --- | --- |
 | n = 3 | 5 | [`native_three`](Proof/R5IBMoreNative.lean#L84) |
+| n ≥ 4 | 4, 7 | [`native_four_seven`](Proof/R5IBSevenInterval.lean#L37) |
 | n ≥ 4 | 4, 6, 7 | [`native_four_six_seven`](Proof/R5IBNextRowsInterval.lean#L51) |
 | n ≥ 4 | 4, 6, 5 | [`native_four_six_five`](Proof/R5IBNextInterval.lean#L51) |
 | n ≥ 3 | 任意正数个 4 | [`native_repeat`](Proof/R5IBMoreNative.lean#L70) |
@@ -54,7 +55,7 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
   </picture>
 </p>
 
-前两行还给出[跨端点的秩间隔](Proof/R5IBNextRowsInterval.lean#L63-L76)。对其中每个共同标准矩阵 x，均有 ρ<sub>I</sub>(x) + ω ≤ ρ<sub>I</sub>(H) + ω ≤ ρ<sub>B</sub>(P) ≤ ρ<sub>B</sub>(x)。证明见[两类重复与共同的普通上界](DEFINITIONS.md#两类重复与共同的普通上界)和[重复添加 4 的情形](DEFINITIONS.md#重复添加-4-与新的右端)。
+前两行还给出[跨端点的秩间隔](Proof/R5IBSevenInterval.lean#L37-L58)。对其中每个共同标准矩阵 x，均有 ρ<sub>I</sub>(x) + ω ≤ ρ<sub>I</sub>(H) + ω ≤ ρ<sub>B</sub>(P) ≤ ρ<sub>B</sub>(x)。新右端的证明见[从附加 4 和 7 得到的闭区间](DEFINITIONS.md#从附加-4-和-7-得到的闭区间)。其余各族见[两类重复与共同的普通上界](DEFINITIONS.md#两类重复与共同的普通上界)和[重复添加 4 的情形](DEFINITIONS.md#重复添加-4-与新的右端)。
 
 另有一族[带参数的严格区间](Proof/R5IBPriceFive.lean#L91)。对所有 2 ≤ d ≤ k − 2，左端取 (1,k,k + d,k)，右端在它的末尾依次添加 3 和 5。两端共同标准，且右端的 IBMS 秩严格小于左端的普通 BMS 秩。
 
@@ -64,7 +65,7 @@ I 和 B 分别是由 IBMS 和普通 BMS 从种子经有限次展开生成的标�
 
 [P,Q) 内每个共同标准矩阵都满足严格秩比较，<strong>当且仅当</strong>对这段内每个有活动位置的共同标准串 x，都能选定一个普通子项，使它的普通秩严格大于 x 的所有 IBMS 子项的 IBMS 秩。
 
-由上面的闭区间定理，[`remaining_rows`](Proof/R5IBNextRowsInterval.lean#L88) 证明只需检验前两行右端 H 之后的活动点。普通下标只需在同一个 x 的子项间保持不变。[判据证明](DEFINITIONS.md#半开区间上的严格性判据)还说明了为何可以略去没有活动位置的串。
+由上面的闭区间定理，[`remaining`](Proof/R5IBSevenInterval.lean#L69) 证明只需检验前两行右端 H 之后的活动点。普通下标只需在同一个 x 的子项间保持不变。[判据证明](DEFINITIONS.md#半开区间上的严格性判据)还说明了为何可以略去没有活动位置的串。
 
 ## 第 2 行坏根的冻结公式
 

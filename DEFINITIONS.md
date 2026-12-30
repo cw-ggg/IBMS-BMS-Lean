@@ -285,7 +285,23 @@ Phyrion 的[冻结展开与下降证书](https://github.com/Phyrion1343/0Y-Well-
 
 在每一行中，都有一个从 P 经非空普通路径到达的 z，使所有子项的 IBMS 秩不超过 z 的普通秩。第 i 个子项是第 i + 1 个子项的真前缀，因此各子项的 IBMS 秩都严格小于这个固定上界。对各子项的后继秩取上确界，得到端点的 IBMS 秩**不超过** z 的普通秩，后者严格小于 P 的普通秩。详见 [`first_cost`](Proof/R5IBNextInterval.lean#L28) 和 [`rows_cost`](Proof/R5IBNextRowsInterval.lean#L29)。
 
-另有一个[共同标准性定理](Proof/R5IBNextEnds.lean#L101)。当 1 ≤ t ≤ k + 5 时，P ⌢ (4,t) 在两侧都标准。对 t = 7，[`origin_seven`](Proof/R5IBNextOrigin.lean#L42-L45) 给出确定的冻结方案及逐项公式。其下标 m + 1 的 IBMS 子项，恰是 P ⌢ (4,6,k + 6,k + 8,k + 6,10,14) 的下标 m 的普通子项。这条公式只给出来源秩界。上表第二行的严格端点是 P ⌢ (4,6,7)。
+另有一个[共同标准性定理](Proof/R5IBNextEnds.lean#L101)。当 1 ≤ t ≤ k + 5 时，P ⌢ (4,t) 在两侧都标准。对 t = 7，[`origin_seven`](Proof/R5IBNextOrigin.lean#L42-L45) 给出确定的冻结方案及逐项公式。其下标 m + 1 的 IBMS 子项，恰是 P ⌢ (4,6,k + 6,k + 8,k + 6,10,14) 的下标 m 的普通子项。从该来源出发，还可以证明更大的闭段。
+
+## 从附加 4 和 7 得到的闭区间
+
+令 k = n + 1 ≥ 5，P = (1,k,k + 2,k)，H = P ⌢ (4,7)。在上面的普通来源公式中，来源串本身延长了 P。要把 H 的 IBMS 秩压到 P 的普通秩之下，关键是找到另一个普通串 Z，使所有正参数都能用它比较。
+
+取[底串 s](Proof/R5IBMorePath.lean#L33)，令 C = (3,k + 3,k + 5,k + 3)，并取
+
+```
+Z = s ⌢ C ⌢ (7,9,k+9,k+11,k+9,13,17)
+```
+
+[上界的构造](Proof/R5IBSevenTag.lean#L220)同时给出 ρ<sub>I</sub>(P) ≤ ρ<sub>B</sub>(s) 和 ρ<sub>B</sub>(Z) &lt; ρ<sub>B</sub>(P)。这里对中间合法串使用展开秩。由[子项公式](Proof/R5IBSevenInitial.lean)，对任意 m ≥ 0，H 的第 m + 1 个 IBMS 子项在 P 后以 4 开头。Z 的第 m 个普通子项在 s ⌢ C 后以 7 开头，接下来的各数也对应增加 3。
+
+[归纳命题](Proof/R5IBSevenCompare.lean#L54)允许左侧后缀包含任意多个[以 4 开始的块](Proof/R5IBSevenChunks.lean#L9)。每块中 4 后面的数都大于 4，若有第一个数，它至多是 6。右侧允许部分子树由已配对的标签代表。每一步都降低右侧普通展开秩，分别处理[块首的 4](Proof/R5IBSevenGrove.lean#L180)、[末标签](Proof/R5IBSevenRenew.lean#L55)、[差为 2 的可见位置](Proof/R5IBSevenFront.lean#L56)及[更大的差](Proof/R5IBSevenWide.lean#L32)。
+
+于是每个正参数子项的 IBMS 秩都不超过对应普通子项的秩。[`cost`](Proof/R5IBSevenInterval.lean#L10) 对全部参数使用同一个 Z，所以 ρ<sub>I</sub>(H) ≤ ρ<sub>B</sub>(Z) &lt; ρ<sub>B</sub>(P)。[转回原生矩阵](Proof/R5IBSevenInterval.lean#L37)后，结合活动位置的秩间隔，得到 ρ<sub>I</sub>(H) + ω ≤ ρ<sub>B</sub>(P)。
 
 ## 三列矩阵和共同下降路径
 
