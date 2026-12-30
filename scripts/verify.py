@@ -170,6 +170,18 @@ GROUPS = [
     ('R5IBSevenLayersCompare', 'ZeroY.IBMS.Seven', 'Layers.high_end Layers.compare'),
     ('R5IBSevenLayersUniform', 'ZeroY.IBMS.Seven', 'Layers.twelve Layers.room Layers.single Layers.uniform'),
     ('R5IBSevenLayersInterval', 'ZeroY.IBMS.Seven', 'Layers.common_first Layers.first_child Layers.first_cost Layers.first_interval Layers.native_four_seven_eight Layers.native_layers Layers.rightLayers_interval Layers.remaining_layers'),
+    ('R5IBSevenDeepBridge', 'ZeroY.IBMS.Seven', 'Deep.Bridge.new Deep.Bridge.span Deep.Bridge.map Deep.Bridge.len Deep.Bridge.old_row Deep.Bridge.rows Deep.Bridge.base Deep.Bridge.high Deep.Bridge.graph Deep.Bridge.bound'),
+    ('R5IBSevenDeep', 'ZeroY.IBMS.Seven', 'Deep.Wood.high Deep.Wood.repeat Deep.Focus.base Deep.Focus.close Deep.Focus.put Deep.Focus.repeat Deep.Slope.push Deep.rootLeft Deep.rootRight'),
+    ('R5IBSevenDeepBlock', 'ZeroY.IBMS.Seven', 'Deep.low_step Deep.Up.next Deep.Wood.blocks Deep.Wood.first Deep.Wood.header'),
+    ('R5IBSevenDeepSource', 'ZeroY.IBMS.Seven', 'Deep.Focus.up Deep.Focus.left Deep.Focus.right Deep.Wood.body Deep.at_shift Deep.origin'),
+    ('R5IBSevenDeepTags', 'ZeroY.IBMS.Seven', 'Deep.old Deep.Clean.step Deep.Focus.clean Deep.Clean.locate Deep.strip Deep.inside Deep.top_tag Deep.focus_clear Deep.no_tag Deep.tags'),
+    ('R5IBSevenDeepFront', 'ZeroY.IBMS.Seven', 'Deep.translate Deep.bend Deep.rootStem Deep.new_front Deep.raised_site Deep.transport_row'),
+    ('R5IBSevenDeepPay', 'ZeroY.IBMS.Seven', 'Deep.low Deep.recover Deep.bound Deep.paid Deep.charge'),
+    ('R5IBSevenDeepLow', 'ZeroY.IBMS.Seven', 'Deep.Seats.fill Deep.Seats.narrow Deep.Seats.leaf Deep.open_wood Deep.visible Deep.low_end'),
+    ('R5IBSevenDeepCompare', 'ZeroY.IBMS.Seven', 'Deep.root_end Deep.high_end Deep.focus_end Deep.compare'),
+    ('R5IBSevenDeepChain', 'ZeroY.IBMS.Seven', 'Deep.climb_last Deep.climb_first Deep.grow'),
+    ('R5IBSevenDeepUniform', 'ZeroY.IBMS.Seven', 'Deep.chains Deep.link Deep.single Deep.room Deep.uniform Deep.children'),
+    ('R5IBSevenDeepInterval', 'ZeroY.IBMS.Seven', 'Deep.first_cost Deep.first_interval Deep.native_four_eight Deep.native_deep Deep.rightDeep_interval Deep.remaining_deep'),
 ]
 ROOTS = [(m, ns + '.' + n) for m, ns, names in GROUPS for n in names.split()]
 

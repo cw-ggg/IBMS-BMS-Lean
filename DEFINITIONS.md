@@ -316,6 +316,14 @@ Z = s ⌢ C ⌢ (7,9,k+9,k+11,k+9,13,17)
 
 每个子项都是下一项的真前缀。因此，每项的 IBMS 秩都严格小于下一项的 IBMS 秩，后者至多为 Z 的普通秩。取各项后继秩的上确界得到 ρ<sub>I</sub>(H) ≤ ρ<sub>B</sub>(Z)。再用 Z 是 P 的普通真后裔，才有 ρ<sub>I</sub>(H) &lt; ρ<sub>B</sub>(P)。[转回矩阵并应用秩间隔](Proof/R5IBSevenLayersInterval.lean#L51-L73)，即得整个闭段的结论。
 
+## 从等差链得到附加 4 和 8 的闭区间
+
+设 n ≥ 4，令 H = P ⌢ (4,8)。[第 i 个 IBMS 子项](Proof/R5IBSevenDeepUniform.lean#L64)恰在 P 后接等差链 4, 7, 10, …, 4 + 3i。与重复一个固定块相比，这族子项中的父子链长度没有共同的有限上界。
+
+为同时比较所有长度，证明引入一对[递归定义的森林](Proof/R5IBSevenDeep.lean#L9-L15)。左侧从 1 起，沿每条高分支的边加 3。右侧从 3 起，对应的边加 4。每个节点都可以有多个这样的孩子，之后还可以接一个满足 `Low` 的后缀。左侧使用实际的 IBMS 展开，在非根叶处按[来源公式](Proof/R5IBSevenDeepSource.lean#L61)处理。[秩比较归纳](Proof/R5IBSevenDeepCompare.lean#L82)允许任意有限深度。
+
+对上面的单链，右侧在固定的 s ⌢ C 后接 7, 11, 15, …, 7 + 4i。[普通路径和跳列比较](Proof/R5IBSevenDeepUniform.lean#L29-L62)给出 P 的同一个普通真后裔 Z，所有长度的 IBMS 秩都不超过 Z 的普通秩。每项又严格低于下一项，所以各项的后继秩也都不超过 Z 的普通秩。于是 ρ<sub>I</sub>(H) ≤ ρ<sub>B</sub>(Z) &lt; ρ<sub>B</sub>(P)。[闭区间定理](Proof/R5IBSevenDeepInterval.lean#L31-L53)还给出跨端点至少为 ω 的间隔。
+
 ## 三列矩阵和共同下降路径
 
 对 <i>k</i> ≥ 4，若 1 ≤ <i>t</i> ≤ <i>k</i>(<i>k</i> + 1)/2，则 (1,<i>k</i>,<i>t</i>) [在两域都标准](Proof/R5IBThreshold.lean#L10-L26)。取 <i>k</i> = 4 时，<i>t</i> 依次取 7、8、9、10，得到的矩阵末列依次为 `(2,1,1)`、`(2,2)`、`(2,2,1)`、`(2,2,2)`，省略列末的零。这四个点的两种[单步展开](Proof/R5IBThreeColumns.lean#L22-L47)在每个参数下相同。
