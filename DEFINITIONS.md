@@ -303,6 +303,19 @@ Z = s ⌢ C ⌢ (7,9,k+9,k+11,k+9,13,17)
 
 于是每个正参数子项的 IBMS 秩都不超过对应普通子项的秩。[`cost`](Proof/R5IBSevenInterval.lean#L10) 对全部参数使用同一个 Z，所以 ρ<sub>I</sub>(H) ≤ ρ<sub>B</sub>(Z) &lt; ρ<sub>B</sub>(P)。[转回原生矩阵](Proof/R5IBSevenInterval.lean#L37)后，结合活动位置的秩间隔，得到 ρ<sub>I</sub>(H) + ω ≤ ρ<sub>B</sub>(P)。
 
+## 两种含 7 的重复后缀
+
+取 n ≥ 4，k = n + 1。下标 i 从 0 开始。两个右端的每个 IBMS 子项都与同下标的普通子项相同，后缀的重复方式有所区别。
+
+| 在 P 后添加 | 第 i 个子项在 P 后的部分 | 对所有重复次数都有效的上界 |
+| --- | --- | --- |
+| 4, 7, 5 | [重复 i + 1 次 (4,7)](Proof/R5IBSevenLimit.lean#L21-L26) | [`uniform_pairs`](Proof/R5IBSevenBanks.lean#L37) |
+| 4, 7, 8 | [一个 4 后接 i + 1 个 7](Proof/R5IBSevenLayersInterval.lean#L23-L27) | [`uniform`](Proof/R5IBSevenLayersUniform.lean#L47) |
+
+每行都存在 P 的一个普通真后裔 Z，所有这些子项的 IBMS 秩都不超过 Z 的普通秩。第一行通过[任意多块的比较](Proof/R5IBSevenBanks.lean#L9)处理。第二行中，重复的 7 有同一个父点。用[带指定挂点的比较](Proof/R5IBSevenLayersCompare.lean)，可以把一个 4 和 i 个 7 对应到普通侧的一个 7 和 i 个 11，前面保留固定的底串和上文的 C。再由[普通路径和保祖先的跳列比较](Proof/R5IBSevenLayersUniform.lean#L17-L31)把所有 i 放在同一上界下。[重新挂接的秩界](Proof/R5IBSevenShift.lean#L45)处理指定挂点已经在树内的情形。
+
+每个子项都是下一项的真前缀。因此，每项的 IBMS 秩都严格小于下一项的 IBMS 秩，后者至多为 Z 的普通秩。取各项后继秩的上确界得到 ρ<sub>I</sub>(H) ≤ ρ<sub>B</sub>(Z)。再用 Z 是 P 的普通真后裔，才有 ρ<sub>I</sub>(H) &lt; ρ<sub>B</sub>(P)。[转回矩阵并应用秩间隔](Proof/R5IBSevenLayersInterval.lean#L51-L73)，即得整个闭段的结论。
+
 ## 三列矩阵和共同下降路径
 
 对 <i>k</i> ≥ 4，若 1 ≤ <i>t</i> ≤ <i>k</i>(<i>k</i> + 1)/2，则 (1,<i>k</i>,<i>t</i>) [在两域都标准](Proof/R5IBThreshold.lean#L10-L26)。取 <i>k</i> = 4 时，<i>t</i> 依次取 7、8、9、10，得到的矩阵末列依次为 `(2,1,1)`、`(2,2)`、`(2,2,1)`、`(2,2,2)`，省略列末的零。这四个点的两种[单步展开](Proof/R5IBThreeColumns.lean#L22-L47)在每个参数下相同。
